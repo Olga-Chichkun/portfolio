@@ -940,6 +940,8 @@
         margin-top: 12px;
         display: flex;
         justify-content: center;
+        gap: 10px;
+        flex-wrap: wrap;
       }
       .finish-cta {
         display: inline-flex;
@@ -961,6 +963,26 @@
         background: var(--primary-hover);
         transform: translateY(-1px);
         box-shadow: 0 12px 24px color-mix(in srgb, var(--primary) 36%, transparent);
+      }
+      .finish-cta-alt {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        text-decoration: none;
+        font-size: 14px;
+        font-weight: 650;
+        color: var(--title);
+        border: 1px solid color-mix(in srgb, var(--primary) 30%, var(--border));
+        background: linear-gradient(180deg, color-mix(in srgb, var(--surface) 96%, transparent), color-mix(in srgb, var(--surface) 88%, transparent));
+        border-radius: 10px;
+        padding: 10px 16px;
+        transition: transform .2s ease, border-color .2s ease, color .2s ease, box-shadow .2s ease;
+      }
+      .finish-cta-alt:hover {
+        transform: translateY(-1px);
+        color: var(--primary);
+        border-color: color-mix(in srgb, var(--primary) 52%, var(--border));
+        box-shadow: 0 10px 20px color-mix(in srgb, var(--primary) 20%, transparent);
       }
       .lotos-bg {
         position: relative;
@@ -1075,6 +1097,11 @@
       html[data-theme="dark"] .finish-cta {
         color: #fff;
         box-shadow: 0 12px 24px rgba(95, 141, 255, 0.34);
+      }
+      html[data-theme="dark"] .finish-cta-alt {
+        color: #dce8ff;
+        border-color: rgba(129, 166, 255, 0.44);
+        background: linear-gradient(180deg, rgba(17, 34, 68, 0.82), rgba(12, 26, 56, 0.88));
       }
       html[data-theme="dark"] .finish-card-title {
         color: #f3f7ff;
@@ -2256,7 +2283,7 @@
           </p>
           <div class="cta-row">
             <a class="cta cta-primary" data-i18n="ctaCases" href="#">Смотреть проекты</a>
-            <a class="cta cta-secondary" data-i18n="ctaDiscuss" href="https://t.me/neuro_for_me" target="_blank" rel="noopener noreferrer">Обсудить задачу</a>
+            <a class="cta cta-secondary tg-contact-link" data-i18n="ctaDiscuss" href="https://t.me/neuro_for_me" target="_blank" rel="noopener noreferrer">Обсудить задачу</a>
           </div>
           <p class="micro-proof" data-i18n="microProof">
             4 AI-формата • запуск от 3-7 дней • в зависимости от задачи бизнеса
@@ -2363,7 +2390,7 @@
               <li class="gpt-benefit"><p class="gpt-benefit-title">Работает внутри ChatGPT</p><p class="gpt-benefit-desc">Открывается по ссылке и сразу включается в работу</p></li>
               <li class="gpt-benefit"><p class="gpt-benefit-title">Доступ на месяц</p><p class="gpt-benefit-desc">Пользователь получает готовый AI-инструмент на 30 дней работы</p></li>
             </ul>
-            <a class="gpt-cta" href="https://t.me/neuro_for_me" target="_blank" rel="noopener noreferrer">Обсудить агента</a>
+            <a class="gpt-cta tg-contact-link" href="https://t.me/neuro_for_me" target="_blank" rel="noopener noreferrer">Обсудить агента</a>
           </div>
 
           <div class="gpt-panel">
@@ -2400,7 +2427,7 @@
               <li class="tg-benefit"><p class="tg-benefit-title">Ведёт клиента</p><p class="tg-benefit-desc">Прогревает, фильтрует и сопровождает до действия</p></li>
               <li class="tg-benefit"><p class="tg-benefit-title">Автоматизирует касания</p><p class="tg-benefit-desc">Закрывает повторяющиеся сценарии без ручного участия</p></li>
             </ul>
-            <a class="tg-cta" href="https://t.me/neuro_for_me" target="_blank" rel="noopener noreferrer">Обсудить бота</a>
+            <a class="tg-cta tg-contact-link" href="https://t.me/neuro_for_me" target="_blank" rel="noopener noreferrer">Обсудить бота</a>
           </div>
 
           <div class="tg-panel">
@@ -2432,7 +2459,7 @@
               <li class="web-benefit"><p class="web-benefit-title">Ведет к действию</p><p class="web-benefit-desc">Подводит клиента к заявке без давления</p></li>
               <li class="web-benefit"><p class="web-benefit-title">Работает как воронка</p><p class="web-benefit-desc">Прогревает, фильтрует и конвертирует трафик</p></li>
             </ul>
-            <a class="web-cta" href="https://t.me/neuro_for_me" target="_blank" rel="noopener noreferrer">Обсудить сайт</a>
+            <a class="web-cta tg-contact-link" href="https://t.me/neuro_for_me" target="_blank" rel="noopener noreferrer">Обсудить сайт</a>
           </div>
           <div class="web-panel">
             <div class="web-screen">
@@ -2460,7 +2487,7 @@
               <li class="app-benefit"><p class="app-benefit-title">Под обучение</p><p class="app-benefit-desc">Тренажёры, обучающие системы, AI-помощники</p></li>
               <li class="app-benefit"><p class="app-benefit-title">Под сервис</p><p class="app-benefit-desc">Удобный интерфейс под повторяющиеся действия и сценарии</p></li>
             </ul>
-            <a class="app-cta" href="https://t.me/neuro_for_me" target="_blank" rel="noopener noreferrer">Обсудить приложение</a>
+            <a class="app-cta tg-contact-link" href="https://t.me/neuro_for_me" target="_blank" rel="noopener noreferrer">Обсудить приложение</a>
           </div>
 
           <div class="app-panel">
@@ -2501,7 +2528,7 @@
               <li data-i18n="taskCard1B3">квалифицирует до менеджера</li>
               <li data-i18n="taskCard1B4">дожимает без участия команды</li>
             </ul>
-            <a class="task-card-cta" data-i18n="taskCardCta" href="https://t.me/neuro_for_me" target="_blank" rel="noopener noreferrer">Заказать demo</a>
+            <a class="task-card-cta tg-contact-link" data-i18n="taskCardCta" href="https://t.me/neuro_for_me" target="_blank" rel="noopener noreferrer">Заказать demo</a>
           </article>
 
           <article class="task-card" aria-label="Telegram-боты">
@@ -2513,7 +2540,7 @@
               <li data-i18n="taskCard2B3">снимает рутину с команды</li>
               <li data-i18n="taskCard2B4">ведет клиента по сценарию</li>
             </ul>
-            <a class="task-card-cta" data-i18n="taskCardCta" href="https://t.me/neuro_for_me" target="_blank" rel="noopener noreferrer">Заказать demo</a>
+            <a class="task-card-cta tg-contact-link" data-i18n="taskCardCta" href="https://t.me/neuro_for_me" target="_blank" rel="noopener noreferrer">Заказать demo</a>
           </article>
 
           <article class="task-card" aria-label="Сайты и лендинги">
@@ -2525,7 +2552,7 @@
               <li data-i18n="taskCard3B3">усиливают доверие</li>
               <li data-i18n="taskCard3B4">конвертируют трафик в лиды</li>
             </ul>
-            <a class="task-card-cta" data-i18n="taskCardCta" href="https://t.me/neuro_for_me" target="_blank" rel="noopener noreferrer">Заказать demo</a>
+            <a class="task-card-cta tg-contact-link" data-i18n="taskCardCta" href="https://t.me/neuro_for_me" target="_blank" rel="noopener noreferrer">Заказать demo</a>
           </article>
 
           <article class="task-card" aria-label="AI-приложения">
@@ -2537,7 +2564,7 @@
               <li data-i18n="taskCard4B3">AI внутри интерфейса</li>
               <li data-i18n="taskCard4B4">MVP под запуск и тест</li>
             </ul>
-            <a class="task-card-cta" data-i18n="taskCardCta" href="https://t.me/neuro_for_me" target="_blank" rel="noopener noreferrer">Заказать demo</a>
+            <a class="task-card-cta tg-contact-link" data-i18n="taskCardCta" href="https://t.me/neuro_for_me" target="_blank" rel="noopener noreferrer">Заказать demo</a>
           </article>
         </div>
         <a class="section-next-arrow" href="#final-section" aria-label="Перейти к следующему блоку">↓</a>
@@ -2571,7 +2598,8 @@
         </div>
 
         <div class="finish-actions">
-          <a class="finish-cta" data-i18n="finishCta" href="https://t.me/neuro_for_me" target="_blank" rel="noopener noreferrer">Связаться со мной</a>
+          <a class="finish-cta tg-contact-link" data-i18n="finishCta" href="https://t.me/neuro_for_me" target="_blank" rel="noopener noreferrer">Связаться со мной</a>
+          <a class="finish-cta-alt" data-i18n="finishSiteCta" href="https://olga-chichkun.github.io/Sait_prompt_21_04/" target="_blank" rel="noopener noreferrer">Сайт с ценами и услугами</a>
         </div>
 
         <p class="finish-note" data-i18n="finishNote">Не «ещё один проект», а система, которая действительно работает на результат.</p>
@@ -2661,6 +2689,7 @@
           finishCard4Title: "Сильнее результат",
           finishCard4Desc: "На выходе не просто интерфейс, а рабочий инструмент, который экономит время и усиливает бизнес.",
           finishCta: "Связаться со мной",
+          finishSiteCta: "Сайт с ценами и услугами",
           finishNote: "Не «ещё один проект», а система, которая действительно работает на результат.",
           photoAlt: "Портрет автора AI-продуктов"
         },
@@ -2709,6 +2738,7 @@
           finishCard4Title: "Stronger result",
           finishCard4Desc: "The outcome is not just an interface, but a working tool that saves time and strengthens the business.",
           finishCta: "Contact me",
+          finishSiteCta: "Website with prices and services",
           finishNote: "Not just another project, but a system that actually delivers results.",
           photoAlt: "Portrait of an AI product creator"
         },
@@ -2757,6 +2787,7 @@
           finishCard4Title: "Resultado mas fuerte",
           finishCard4Desc: "El resultado no es solo una interfaz, sino una herramienta real que ahorra tiempo y fortalece el negocio.",
           finishCta: "Contactarme",
+          finishSiteCta: "Sitio con precios y servicios",
           finishNote: "No es otro proyecto mas, sino un sistema que realmente funciona para el resultado.",
           photoAlt: "Retrato de la autora de productos de IA"
         }
@@ -2774,6 +2805,7 @@
       const demoModalTitle = document.getElementById("demoModalTitle");
       const demoModalSubtitle = document.getElementById("demoModalSubtitle");
       const demoTriggers = document.querySelectorAll(".demo-trigger");
+      const tgContactLinks = document.querySelectorAll(".tg-contact-link");
       const closeModalEls = document.querySelectorAll("[data-close-modal]");
       const demoStep1 = document.getElementById("demoStep1");
       const demoStep2 = document.getElementById("demoStep2");
@@ -2860,16 +2892,44 @@
         demoModal.classList.add("open");
         demoModal.setAttribute("aria-hidden", "false");
       };
+      const openTelegramConsentModal = (targetUrl, sourceLabel) => {
+        if (!demoModal || !demoModalTitle || !demoStep1 || !demoStep2 || !demoConsentCheckbox || !demoContinueBtn) return;
+        demoModal.dataset.mode = "telegram";
+        demoModal.dataset.targetUrl = targetUrl || "https://t.me/neuro_for_me";
+        demoModal.dataset.product = sourceLabel || "";
+        demoModalTitle.textContent = "Перед переходом в Telegram";
+        if (demoModalSubtitle) {
+          demoModalSubtitle.textContent = "Подтвердите согласие с офертой и обработкой персональных данных.";
+        }
+        demoStep1.hidden = false;
+        demoStep2.hidden = true;
+        demoConsentCheckbox.checked = false;
+        demoContinueBtn.disabled = true;
+        demoContinueBtn.textContent = "Перейти в Telegram";
+        demoModal.classList.add("open");
+        demoModal.setAttribute("aria-hidden", "false");
+      };
       const closeDemoModal = () => {
         if (!demoModal) return;
         demoModal.classList.remove("open");
         demoModal.setAttribute("aria-hidden", "true");
+        demoModal.dataset.mode = "";
+        demoModal.dataset.targetUrl = "";
+        if (demoContinueBtn) demoContinueBtn.textContent = "Продолжить";
       };
       demoTriggers.forEach((btn) => {
         btn.addEventListener("click", () => {
           const card = btn.closest(".task-card");
           const productName = card?.querySelector(".task-card-title")?.textContent?.trim() || "";
           openDemoModal(productName);
+        });
+      });
+      tgContactLinks.forEach((link) => {
+        link.addEventListener("click", (event) => {
+          event.preventDefault();
+          const targetUrl = link.getAttribute("href") || "https://t.me/neuro_for_me";
+          const sourceLabel = link.textContent?.trim() || "";
+          openTelegramConsentModal(targetUrl, sourceLabel);
         });
       });
       closeModalEls.forEach((el) => el.addEventListener("click", closeDemoModal));
@@ -2879,6 +2939,12 @@
       });
       demoContinueBtn?.addEventListener("click", () => {
         if (!demoModal || !demoStep1 || !demoStep2 || !demoModalTitle || !demoConsentCheckbox?.checked) return;
+        if (demoModal.dataset.mode === "telegram") {
+          const targetUrl = demoModal.dataset.targetUrl || "https://t.me/neuro_for_me";
+          window.open(targetUrl, "_blank", "noopener,noreferrer");
+          closeDemoModal();
+          return;
+        }
         const product = demoModal.dataset.product || "";
         demoStep1.hidden = true;
         demoStep2.hidden = false;
