@@ -1,0 +1,2899 @@
+<!doctype html>
+<html lang="ru" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AI Portfolio Hero</title>
+    <style>
+      :root {
+        --bg: #f3f5f8;
+        --surface: #ffffff;
+        --text: #222f45;
+        --title: #1a2438;
+        --muted: #4b5874;
+        --primary: #1f52db;
+        --primary-hover: #1745c4;
+        --border: #d8dee9;
+        --shadow: 0 16px 42px rgba(18, 26, 43, 0.09);
+      }
+
+
+      @keyframes sunPulse {
+        0%,
+        100% {
+          transform: rotate(0deg) scale(1);
+        }
+        50% {
+          transform: rotate(8deg) scale(1.04);
+        }
+      }
+
+      @keyframes moonFloat {
+        0%,
+        100% {
+          transform: translateY(0) scale(1);
+        }
+        50% {
+          transform: translateY(-1px) scale(1.04);
+        }
+      }
+
+      @keyframes arcBreath {
+        0%,
+        100% {
+          opacity: 0.16;
+        }
+        50% {
+          opacity: 0.24;
+        }
+      }
+
+      html[data-theme="dark"] {
+        --bg: #08101d;
+        --surface: #f6f9ff;
+        --text: #2b3952;
+        --title: #172033;
+        --muted: #4c5873;
+        --primary: #5f8dff;
+        --primary-hover: #79a0ff;
+        --border: rgba(170, 190, 255, 0.16);
+        --shadow: 0 18px 46px rgba(0, 0, 0, 0.32);
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        min-height: 100vh;
+        font-family: "Manrope", "Inter", "Segoe UI", -apple-system, BlinkMacSystemFont, sans-serif;
+        color: var(--text);
+        background:
+          radial-gradient(circle at 78% 18%, rgba(95, 141, 255, 0.1), transparent 36%),
+          radial-gradient(circle at 20% 30%, rgba(137, 172, 255, 0.08), transparent 40%),
+          var(--bg);
+      }
+      html[data-theme="dark"] body {
+        background:
+          radial-gradient(circle at top center, rgba(38, 82, 220, 0.18), transparent 36%),
+          linear-gradient(180deg, #07101d 0%, #0a1426 52%, #08101c 100%);
+      }
+
+      .page {
+        width: min(1160px, 100% - 48px);
+        margin: 0 auto;
+        padding: 20px 0 28px;
+      }
+
+      .hero-shell {
+        border-radius: 28px;
+        overflow: hidden;
+        border: 1px solid color-mix(in srgb, var(--border) 82%, transparent);
+        background: rgba(255, 255, 255, 0.72);
+        box-shadow: 14px 18px 40px rgba(18, 26, 43, 0.12);
+        position: relative;
+        min-height: calc(100vh - 180px);
+        margin-top: 10px;
+      }
+
+      .hero-shell,
+      .task-picker-section,
+      .finish-section,
+      .cases-section,
+      .gpt-showcase,
+      .tg-showcase,
+      .web-showcase,
+      .app-showcase {
+        width: 92%;
+        margin-left: auto;
+        margin-right: auto;
+      }
+
+
+      .site-header {
+        position: sticky;
+        top: 0;
+        left: 0;
+        width: 100%;
+        z-index: 60;
+        background: color-mix(in srgb, var(--surface) 20%, transparent);
+        border-bottom: 1px solid transparent;
+        transition: background-color 0.28s ease, border-color 0.28s ease, backdrop-filter 0.28s ease, box-shadow 0.28s ease;
+      }
+
+      .site-header.scrolled {
+        background: color-mix(in srgb, var(--bg) 64%, transparent);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        border-bottom-color: color-mix(in srgb, var(--border) 70%, transparent);
+        box-shadow: 0 10px 24px rgba(15, 22, 35, 0.1);
+      }
+      html[data-theme="dark"] .site-header {
+        background: rgba(8, 14, 29, 0.54);
+      }
+      html[data-theme="dark"] .header-inner {
+        padding: 4px 0 2px;
+      }
+      html[data-theme="dark"] .site-header.scrolled {
+        background: rgba(8, 14, 29, 0.82);
+        border-bottom-color: rgba(120, 160, 255, 0.28);
+        box-shadow: 0 12px 26px rgba(4, 8, 20, 0.4);
+      }
+      html[data-theme="dark"] .brand,
+      html[data-theme="dark"] .brand-title { color: #e8efff; }
+      html[data-theme="dark"] .brand-subtitle { color: #b8c8ea; }
+
+      .header-inner {
+        width: min(1160px, 100% - 48px);
+        margin: 0 auto;
+        padding: 12px 0 10px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 14px;
+      }
+
+      .brand {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        color: var(--title);
+        text-decoration: none;
+      }
+
+      .brand-mark {
+        width: 80px;
+        height: 80px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        flex: 0 0 80px;
+      }
+
+      .brand-mark-img {
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+        display: block;
+        filter: contrast(1.12) saturate(1.1) drop-shadow(0 6px 14px rgba(67, 114, 224, 0.38));
+      }
+
+      .brand-text {
+        display: grid;
+        gap: 1px;
+      }
+
+      .brand-title {
+        font-size: 13px;
+        letter-spacing: 0.08em;
+        font-weight: 700;
+        text-transform: uppercase;
+      }
+
+      .brand-subtitle {
+        font-size: 11px;
+        color: var(--muted);
+      }
+
+      .top-controls {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+
+      .control-group {
+        display: inline-flex;
+        align-items: center;
+        border: 1px solid color-mix(in srgb, var(--border) 78%, transparent);
+        border-radius: 14px;
+        background:
+          linear-gradient(
+            165deg,
+            color-mix(in srgb, var(--surface) 90%, transparent),
+            color-mix(in srgb, var(--surface) 72%, transparent)
+          );
+        backdrop-filter: blur(12px) saturate(122%);
+        -webkit-backdrop-filter: blur(12px) saturate(122%);
+        box-shadow:
+          inset 0 1px 0 rgba(255, 255, 255, 0.22),
+          0 8px 22px rgba(16, 24, 42, 0.09);
+        padding: 4px;
+        position: relative;
+        isolation: isolate;
+      }
+
+      .hero-image-wrap .image-corner-mark {
+        position: absolute;
+        width: 42px;
+        height: 42px;
+        border-radius: 14px;
+        pointer-events: none;
+        z-index: 4;
+        opacity: 0.38;
+      }
+
+      .hero-image-wrap .image-corner-mark.lt {
+        left: 10px;
+        top: 10px;
+        border-left: 1px solid color-mix(in srgb, var(--primary) 40%, transparent);
+        border-top: 1px solid color-mix(in srgb, var(--primary) 36%, transparent);
+      }
+
+      .hero-image-wrap .image-corner-mark.rb {
+        right: 10px;
+        bottom: 10px;
+        border-right: 1px solid color-mix(in srgb, var(--primary) 40%, transparent);
+        border-bottom: 1px solid color-mix(in srgb, var(--primary) 36%, transparent);
+      }
+
+      .control-group::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        border-radius: inherit;
+        background: radial-gradient(circle at 20% -30%, rgba(255, 255, 255, 0.28), transparent 60%);
+        pointer-events: none;
+        z-index: 0;
+      }
+
+      .hero-blueprint {
+        position: absolute;
+        inset: auto auto 16px 26px;
+        display: flex;
+        gap: 8px;
+        pointer-events: none;
+        z-index: 1;
+        opacity: 0.26;
+      }
+
+      .hero-blueprint span {
+        width: 4px;
+        height: 4px;
+        border-radius: 50%;
+        background: color-mix(in srgb, var(--primary) 44%, transparent);
+        box-shadow: 0 0 8px color-mix(in srgb, var(--primary) 34%, transparent);
+        animation: dotBlink 8s ease-in-out infinite;
+      }
+
+      .hero-blueprint span:nth-child(2) {
+        animation-delay: 1.4s;
+      }
+
+      .hero-blueprint span:nth-child(3) {
+        animation-delay: 2.8s;
+      }
+
+      .control-btn {
+        border: none;
+        background: transparent;
+        color: var(--muted);
+        cursor: pointer;
+        font-size: 12px;
+        font-weight: 650;
+        line-height: 1;
+        padding: 9px 12px;
+        border-radius: 10px;
+        transition: color 0.24s ease, transform 0.24s ease, background-color 0.24s ease, box-shadow 0.24s ease;
+        position: relative;
+        z-index: 1;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      html[data-theme="dark"] .hero-image-wrap .photo-glow { opacity: 0.42; }
+
+      .control-btn::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        border-radius: inherit;
+        background: radial-gradient(circle at 50% 120%, color-mix(in srgb, var(--primary) 14%, transparent), transparent 66%);
+        opacity: 0;
+        transition: opacity 0.24s ease;
+        pointer-events: none;
+      }
+
+      .control-btn:hover {
+        color: var(--text);
+        transform: translateY(-1px);
+      }
+
+      .control-btn:hover::after {
+        opacity: 0.9;
+      }
+
+      .control-btn.active {
+        background:
+          linear-gradient(
+            180deg,
+            color-mix(in srgb, var(--surface) 96%, transparent),
+            color-mix(in srgb, var(--surface) 86%, transparent)
+          );
+        color: var(--text);
+        box-shadow:
+          inset 0 1px 0 rgba(255, 255, 255, 0.34),
+          0 6px 16px rgba(17, 27, 45, 0.14);
+      }
+
+      .control-btn.active::after {
+        opacity: 1;
+      }
+
+      .control-btn:active {
+        transform: translateY(0);
+      }
+
+      .control-group[aria-label="Theme switch"] .control-btn.active {
+        box-shadow:
+          inset 0 1px 0 rgba(255, 255, 255, 0.32),
+          0 7px 18px color-mix(in srgb, var(--primary) 24%, rgba(17, 27, 45, 0.12));
+      }
+
+      .theme-btn {
+        min-width: 36px;
+        padding: 9px;
+      }
+
+      .theme-icon {
+        width: 16px;
+        height: 16px;
+        stroke: currentColor;
+        fill: none;
+        stroke-width: 1.8;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+        opacity: 0.78;
+        transform-origin: 50% 50%;
+        transition: opacity 0.24s ease, transform 0.24s ease, filter 0.24s ease;
+      }
+
+      .theme-btn:hover .theme-icon {
+        opacity: 0.96;
+        transform: scale(1.05);
+        filter: drop-shadow(0 0 6px color-mix(in srgb, var(--primary) 28%, transparent));
+      }
+
+      .theme-btn.active .theme-icon {
+        opacity: 1;
+      }
+
+      .theme-btn[data-theme-option="light"].active .theme-icon {
+        animation: sunPulse 4.8s ease-in-out infinite;
+      }
+
+      .theme-btn[data-theme-option="dark"].active .theme-icon {
+        animation: moonFloat 5.4s ease-in-out infinite;
+      }
+
+      html[data-theme="dark"] .control-group {
+        border-color: rgba(133, 162, 244, 0.34);
+        background: linear-gradient(165deg, rgba(9, 18, 34, 0.84), rgba(12, 22, 42, 0.72));
+        box-shadow:
+          inset 0 1px 0 rgba(255, 255, 255, 0.06),
+          0 10px 24px rgba(0, 0, 0, 0.34);
+      }
+      html[data-theme="dark"] .control-btn { color: #c9d7f3; }
+      html[data-theme="dark"] .control-btn.active {
+        color: #f5f8ff;
+        background: linear-gradient(180deg, rgba(95, 141, 255, 0.28), rgba(95, 141, 255, 0.12));
+      }
+      html[data-theme="dark"] .cta-secondary {
+        color: #203052;
+        background: rgba(248, 250, 255, 0.74);
+        border-color: rgba(136, 164, 236, 0.42);
+      }
+      html[data-theme="dark"] .cta-secondary:hover {
+        color: #16346f;
+        border-color: rgba(95, 141, 255, 0.6);
+      }
+
+      .hero {
+        display: grid;
+        grid-template-columns: 1.06fr 0.94fr;
+        align-items: center;
+        gap: 30px;
+        padding: 18px 30px 8px;
+        border: none;
+        border-radius: 0;
+        background: transparent;
+        box-shadow: none;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .hero-bg {
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+      }
+
+      .neural-grid,
+      .neural-lines,
+      .neural-nodes,
+      .neural-particles,
+      .neural-data-arcs {
+        position: absolute;
+        inset: 0;
+      }
+
+      .neural-grid {
+        opacity: 0.28;
+        background-image:
+          linear-gradient(to right, color-mix(in srgb, var(--primary) 10%, transparent) 1px, transparent 1px),
+          linear-gradient(to bottom, color-mix(in srgb, var(--primary) 10%, transparent) 1px, transparent 1px);
+        background-size: 44px 44px;
+        mask-image: radial-gradient(circle at 48% 48%, #000 32%, transparent 84%);
+        transform: translate3d(0, 0, 0);
+        animation: gridDrift 46s ease-in-out infinite alternate;
+      }
+
+      .neural-lines {
+        opacity: 0.42;
+        background:
+          radial-gradient(circle at 24% 34%, color-mix(in srgb, var(--primary) 16%, transparent) 0 1.5px, transparent 2.2px),
+          radial-gradient(circle at 36% 58%, color-mix(in srgb, var(--primary) 18%, transparent) 0 1.4px, transparent 2.2px),
+          radial-gradient(circle at 58% 29%, color-mix(in srgb, var(--primary) 14%, transparent) 0 1.5px, transparent 2.2px),
+          radial-gradient(circle at 76% 47%, color-mix(in srgb, var(--primary) 18%, transparent) 0 1.6px, transparent 2.4px),
+          linear-gradient(26deg, transparent 27%, color-mix(in srgb, var(--primary) 10%, transparent) 27.2%, transparent 27.5%),
+          linear-gradient(-21deg, transparent 63%, color-mix(in srgb, var(--primary) 10%, transparent) 63.2%, transparent 63.5%),
+          linear-gradient(14deg, transparent 44%, color-mix(in srgb, var(--primary) 8%, transparent) 44.2%, transparent 44.5%);
+        mask-image: radial-gradient(circle at 54% 52%, #000 35%, transparent 86%);
+        animation: lineDrift 58s ease-in-out infinite alternate;
+      }
+
+      .neural-nodes {
+        opacity: 0.34;
+        background-image:
+          radial-gradient(circle at 22% 30%, color-mix(in srgb, var(--primary) 32%, transparent) 0 1.4px, transparent 2.6px),
+          radial-gradient(circle at 40% 22%, color-mix(in srgb, var(--primary) 27%, transparent) 0 1.4px, transparent 2.5px),
+          radial-gradient(circle at 62% 36%, color-mix(in srgb, var(--primary) 30%, transparent) 0 1.5px, transparent 2.7px),
+          radial-gradient(circle at 78% 52%, color-mix(in srgb, var(--primary) 30%, transparent) 0 1.5px, transparent 2.7px),
+          radial-gradient(circle at 67% 68%, color-mix(in srgb, var(--primary) 28%, transparent) 0 1.5px, transparent 2.7px),
+          radial-gradient(circle at 43% 72%, color-mix(in srgb, var(--primary) 27%, transparent) 0 1.4px, transparent 2.6px);
+        filter: blur(0.1px);
+        animation: nodePulse 12s ease-in-out infinite;
+      }
+
+      .neural-particles {
+        opacity: 0.2;
+      }
+
+      .neural-particles::before,
+      .neural-particles::after {
+        content: "";
+        position: absolute;
+        inset: -20% -6%;
+        background-image:
+          radial-gradient(circle, color-mix(in srgb, var(--primary) 24%, transparent) 0 1px, transparent 1.8px),
+          radial-gradient(circle, color-mix(in srgb, var(--primary) 16%, transparent) 0 0.9px, transparent 1.7px);
+        background-size: 120px 120px, 180px 180px;
+        background-position: 0 0, 40px 70px;
+        animation: particleFloat 78s linear infinite;
+      }
+
+      .neural-particles::after {
+        inset: -16% -4%;
+        opacity: 0.75;
+        animation-duration: 95s;
+        animation-direction: reverse;
+      }
+
+      .neural-data-arcs {
+        opacity: 0.2;
+        background:
+          conic-gradient(
+            from 200deg at 26% 58%,
+            transparent 0deg 48deg,
+            color-mix(in srgb, var(--primary) 16%, transparent) 56deg 74deg,
+            transparent 84deg 360deg
+          ),
+          conic-gradient(
+            from 20deg at 72% 38%,
+            transparent 0deg 62deg,
+            color-mix(in srgb, var(--primary) 14%, transparent) 70deg 90deg,
+            transparent 98deg 360deg
+          );
+        mask-image: radial-gradient(circle at 52% 52%, #000 34%, transparent 88%);
+        animation: arcBreath 24s ease-in-out infinite;
+      }
+
+      .hero::before {
+        content: "";
+        position: absolute;
+        inset: -72px auto auto 24px;
+        width: 420px;
+        height: 360px;
+        background: radial-gradient(ellipse, color-mix(in srgb, var(--primary) 12%, transparent) 0%, transparent 74%);
+        pointer-events: none;
+        animation: ambientShift 22s ease-in-out infinite alternate;
+      }
+
+      .hero::after {
+        content: "";
+        position: absolute;
+        inset: auto -80px -140px auto;
+        width: 380px;
+        height: 340px;
+        background: radial-gradient(circle, color-mix(in srgb, var(--primary) 12%, transparent) 0%, transparent 70%);
+        pointer-events: none;
+        animation: ambientShift 28s ease-in-out infinite alternate-reverse;
+      }
+
+      .hero-content {
+        max-width: 590px;
+        position: relative;
+        z-index: 1;
+      }
+
+      .hero-bg,
+      .hero-ambient,
+      .hero-blueprint,
+      .hero-content .content-accent,
+      .hero::before,
+      .hero::after,
+      .hero-content::before,
+      .hero-content::after {
+        display: none !important;
+      }
+
+      .hero-content .content-accent {
+        position: absolute;
+        inset: 8px auto auto 0;
+        width: min(540px, 92%);
+        height: 1px;
+        background: linear-gradient(
+          90deg,
+          color-mix(in srgb, var(--primary) 34%, transparent),
+          color-mix(in srgb, var(--primary) 10%, transparent) 45%,
+          transparent
+        );
+        opacity: 0.32;
+        animation: lineBreath 16s ease-in-out infinite;
+        pointer-events: none;
+      }
+
+      .hero-content .content-accent::after {
+        content: "";
+        position: absolute;
+        right: 14%;
+        top: -3px;
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        background: color-mix(in srgb, var(--primary) 52%, transparent);
+        box-shadow: 0 0 10px color-mix(in srgb, var(--primary) 36%, transparent);
+      }
+
+      .hero-content::before {
+        content: "";
+        position: absolute;
+        left: 10px;
+        top: -34px;
+        width: 300px;
+        height: 210px;
+        border-radius: 999px;
+        background: radial-gradient(circle, color-mix(in srgb, var(--primary) 11%, transparent) 0%, transparent 78%);
+        pointer-events: none;
+        animation: titleGlow 16s ease-in-out infinite;
+      }
+
+      .hero-content::after {
+        content: "";
+        position: absolute;
+        left: -8px;
+        top: -54px;
+        width: 330px;
+        height: 250px;
+        border-radius: 999px;
+        background:
+          radial-gradient(
+            ellipse at 42% 48%,
+            color-mix(in srgb, var(--primary) 9%, transparent) 0%,
+            color-mix(in srgb, var(--primary) 6%, transparent) 34%,
+            transparent 76%
+          );
+        filter: blur(8px);
+        opacity: 0.36;
+        pointer-events: none;
+        animation: softAmbientDrift 24s ease-in-out infinite alternate;
+      }
+
+      .hero-title {
+        margin: 0;
+        font-size: clamp(31px, 4.6vw, 51px);
+        line-height: 1.07;
+        letter-spacing: -0.024em;
+        font-weight: 640;
+        color: var(--title);
+        text-wrap: balance;
+      }
+
+      .hero-subtitle {
+        margin: 16px 0 0;
+        font-size: clamp(15px, 1.85vw, 18px);
+        line-height: 1.42;
+        color: var(--muted);
+        max-width: 58ch;
+      }
+
+      .cta-row {
+        margin-top: 24px;
+        display: flex;
+        align-items: center;
+        gap: 11px;
+      }
+
+      .micro-proof {
+        margin: 14px 0 0;
+        font-size: 13px;
+        line-height: 1.45;
+        color: color-mix(in srgb, var(--muted) 90%, var(--primary) 10%);
+        letter-spacing: 0.01em;
+        position: relative;
+        display: inline-block;
+        width: 90%;
+        padding-top: 16px;
+      }
+
+      .micro-proof::before {
+        content: "";
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: min(390px, 90%);
+        height: 1px;
+        background: linear-gradient(
+          90deg,
+          color-mix(in srgb, var(--primary) 28%, transparent),
+          color-mix(in srgb, var(--primary) 8%, transparent),
+          transparent
+        );
+        opacity: 0.5;
+      }
+
+      .cta {
+        text-decoration: none;
+        font-size: 14px;
+        font-weight: 650;
+        border-radius: 11px;
+        padding: 12px 18px;
+        transition: 0.2s ease;
+      }
+
+      .cta-primary {
+        background: var(--primary);
+        color: #fff;
+      }
+
+      .cta-primary:hover {
+        background: var(--primary-hover);
+        transform: translateY(-1px);
+      }
+
+      .cta-secondary {
+        color: var(--text);
+        border: 1px solid var(--border);
+        background: transparent;
+      }
+
+      .cta-secondary:hover {
+        border-color: color-mix(in srgb, var(--primary) 40%, var(--border));
+        color: var(--primary);
+      }
+
+      .hero-image-wrap {
+        position: relative;
+        justify-self: center;
+        width: min(424px, 100%);
+        border-radius: 22px;
+        overflow: hidden;
+        background: #dadee6;
+        z-index: 1;
+        border: 1px solid color-mix(in srgb, var(--border) 74%, transparent);
+        box-shadow:
+          0 24px 48px rgba(20, 25, 40, 0.17),
+          0 0 0 1px color-mix(in srgb, var(--primary) 22%, transparent),
+          0 0 34px color-mix(in srgb, var(--primary) 24%, transparent);
+        isolation: isolate;
+      }
+
+      .hero-image-wrap .photo-orbit {
+        position: absolute;
+        inset: -14px;
+        border-radius: 24px;
+        background:
+          conic-gradient(
+            from 80deg,
+            transparent 0deg 54deg,
+            color-mix(in srgb, var(--primary) 24%, transparent) 66deg 86deg,
+            transparent 98deg 205deg,
+            color-mix(in srgb, var(--primary) 20%, transparent) 222deg 246deg,
+            transparent 260deg 360deg
+          );
+        mask-image: radial-gradient(circle, transparent 66%, #000 78%, transparent 92%);
+        opacity: 0.22;
+        pointer-events: none;
+        z-index: 0;
+        animation: orbitSpin 60s linear infinite;
+      }
+
+      .hero-image-wrap .photo-glow {
+        position: absolute;
+        inset: 0;
+        border-radius: 22px;
+        pointer-events: none;
+        z-index: 2;
+        background:
+          radial-gradient(circle at 16% 18%, color-mix(in srgb, var(--primary) 34%, transparent) 0%, transparent 44%),
+          radial-gradient(circle at 86% 82%, color-mix(in srgb, var(--primary) 32%, transparent) 0%, transparent 48%);
+        box-shadow:
+          inset 0 0 0 1px color-mix(in srgb, var(--primary) 36%, transparent),
+          inset 0 0 24px color-mix(in srgb, var(--primary) 30%, transparent);
+        opacity: 0.62;
+        mix-blend-mode: screen;
+        animation: photoGlowPulse 12s ease-in-out infinite;
+      }
+
+      .hero-image-wrap::before {
+        content: "";
+        position: absolute;
+        inset: -16% -12% auto auto;
+        width: 56%;
+        aspect-ratio: 1 / 1;
+        background: radial-gradient(circle, rgba(255, 255, 255, 0.34) 0%, transparent 72%);
+        pointer-events: none;
+        z-index: 3;
+      }
+
+      .hero-image-wrap::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(
+          to top,
+          color-mix(in srgb, var(--bg) 18%, transparent) 0%,
+          transparent 38%
+        );
+        pointer-events: none;
+        z-index: 2;
+      }
+
+      .hero-image {
+        display: block;
+        width: 100%;
+        height: auto;
+        object-fit: cover;
+        filter: saturate(0.94) contrast(1.04);
+        position: relative;
+        z-index: 1;
+      }
+
+      .hero-ambient {
+        position: absolute;
+        inset: -8% auto auto 54%;
+        width: 320px;
+        height: 320px;
+        border-radius: 50%;
+        pointer-events: none;
+        background: radial-gradient(circle, color-mix(in srgb, var(--primary) 14%, transparent) 0%, transparent 70%);
+        filter: blur(4px);
+        opacity: 0.55;
+        animation: ambientShift 26s ease-in-out infinite alternate;
+        z-index: 0;
+      }
+
+      .cases-section {
+        margin-top: 30px;
+        padding: 24px;
+        border-radius: 22px;
+        min-height: calc(100vh - 180px);
+        display: flex;
+        flex-direction: column;
+        scroll-margin-top: 96px;
+        position: relative;
+        overflow: hidden;
+        isolation: isolate;
+        background: rgba(255, 255, 255, 0.72);
+        box-shadow: 14px 18px 42px rgba(18, 26, 43, 0.11);
+        border: 1px solid color-mix(in srgb, var(--border) 80%, transparent);
+      }
+
+      .task-picker-section {
+        margin-top: 30px;
+        padding: 24px;
+        border-radius: 22px;
+        min-height: calc(100vh - 180px);
+        display: flex;
+        flex-direction: column;
+        scroll-margin-top: 96px;
+        position: relative;
+        overflow: hidden;
+        isolation: isolate;
+        background: rgba(255, 255, 255, 0.72);
+        box-shadow: 14px 18px 42px rgba(18, 26, 43, 0.11);
+        border: 1px solid color-mix(in srgb, var(--border) 80%, transparent);
+      }
+      .finish-section {
+        margin-top: 30px;
+        padding: 24px;
+        border-radius: 22px;
+        min-height: calc(100vh - 180px);
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        scroll-margin-top: 96px;
+        position: relative;
+        overflow: hidden;
+        isolation: isolate;
+        background: rgba(255, 255, 255, 0.72);
+        box-shadow: 14px 18px 42px rgba(18, 26, 43, 0.11);
+        border: 1px solid color-mix(in srgb, var(--border) 80%, transparent);
+      }
+      .finish-header,
+      .finish-grid,
+      .finish-actions,
+      .finish-note {
+        position: relative;
+        z-index: 1;
+      }
+      .finish-header {
+        text-align: center;
+      }
+      .finish-title {
+        margin: 0;
+        color: var(--title);
+        font-size: clamp(27px, 3.2vw, 40px);
+        line-height: 1.08;
+        letter-spacing: -0.02em;
+        font-weight: 680;
+      }
+      .finish-subtitle {
+        margin: 10px 0 0;
+        color: var(--muted);
+        font-size: clamp(14px, 1.4vw, 17px);
+        line-height: 1.45;
+        max-width: 86ch;
+        margin-left: auto;
+        margin-right: auto;
+      }
+      .finish-grid {
+        margin-top: 16px;
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 10px;
+      }
+      .finish-card {
+        border-radius: 14px;
+        padding: 14px 12px;
+        border: 1px solid color-mix(in srgb, var(--border) 82%, transparent);
+        background: linear-gradient(168deg, color-mix(in srgb, var(--surface) 88%, transparent), color-mix(in srgb, var(--surface) 72%, transparent));
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18), 0 10px 20px rgba(18, 26, 43, 0.08);
+        position: relative;
+        padding-right: 30px;
+        padding-bottom: 28px;
+      }
+      .finish-card::after {
+        content: "→";
+        position: absolute;
+        right: 11px;
+        bottom: 9px;
+        font-size: 14px;
+        font-weight: 650;
+        line-height: 1;
+        color: color-mix(in srgb, var(--primary) 74%, var(--text));
+        opacity: 0.5;
+        transform: translateX(0);
+        transition: transform 0.22s ease, opacity 0.22s ease, color 0.22s ease;
+        pointer-events: none;
+      }
+      .finish-card:hover::after {
+        opacity: 0.9;
+        transform: translateX(3px);
+        color: color-mix(in srgb, var(--primary) 90%, var(--text));
+      }
+      .finish-card-title {
+        margin: 0;
+        font-size: 17px;
+        line-height: 1.25;
+        font-weight: 660;
+        color: var(--title);
+      }
+      .finish-card-desc {
+        margin: 7px 0 0;
+        font-size: 13px;
+        line-height: 1.45;
+        color: var(--muted);
+      }
+      .finish-note {
+        margin: 16px 0 0;
+        padding-top: 10px;
+        padding-bottom: 34px;
+        border-top: 1px solid color-mix(in srgb, var(--primary) 18%, transparent);
+        font-size: 14px;
+        font-weight: 650;
+        color: color-mix(in srgb, var(--muted) 90%, var(--primary) 10%);
+        text-align: center;
+      }
+      .finish-actions {
+        margin-top: 12px;
+        display: flex;
+        justify-content: center;
+      }
+      .finish-cta {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        text-decoration: none;
+        font-size: 14px;
+        font-weight: 650;
+        color: #fff;
+        background: var(--primary);
+        border-radius: 10px;
+        padding: 10px 16px;
+        border: none;
+        cursor: pointer;
+        box-shadow: 0 10px 22px color-mix(in srgb, var(--primary) 28%, transparent);
+        transition: transform .2s ease, box-shadow .2s ease, background-color .2s ease;
+      }
+      .finish-cta:hover {
+        background: var(--primary-hover);
+        transform: translateY(-1px);
+        box-shadow: 0 12px 24px color-mix(in srgb, var(--primary) 36%, transparent);
+      }
+      .lotos-bg {
+        position: relative;
+        overflow: hidden;
+        background: transparent;
+      }
+      .lotos-bg::before {
+        content: "";
+        position: absolute;
+        top: auto;
+        bottom: -6%;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background-image: url("./Lotos.png");
+        background-size: cover;
+        background-position: center 115%;
+        background-repeat: no-repeat;
+        opacity: 0.24;
+        filter: brightness(1.05) contrast(1.12) saturate(1.13);
+        z-index: 0;
+        pointer-events: none;
+      }
+      .hero-shell.lotos-bg::before {
+        bottom: -16%;
+        background-position: center 114%;
+        background-size: auto 95%;
+        opacity: 0.16;
+      }
+      .cases-section.lotos-bg::before {
+        top: auto;
+        bottom: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background-image: url("./assets/images/Lotos.png");
+        background-size: contain;
+        background-repeat: no-repeat;
+        background-position: center bottom;
+        transform: none;
+      }
+      .cases-section.lotos-bg::after {
+        display: none;
+      }
+      .finish-section.lotos-bg::before {
+        top: 29%;
+        bottom: auto;
+        left: 50%;
+        transform: translateX(-50%);
+        background-position: center bottom;
+      }
+      .lotos-bg::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background:
+          radial-gradient(circle at 50% 70%, rgba(124, 167, 255, 0.16) 0%, rgba(124, 167, 255, 0) 46%),
+          radial-gradient(ellipse at 50% 74%, rgba(148, 186, 255, 0.2) 0%, rgba(148, 186, 255, 0) 54%),
+          linear-gradient(126deg, rgba(160, 197, 255, 0) 22%, rgba(160, 197, 255, 0.16) 50%, rgba(160, 197, 255, 0) 78%),
+          linear-gradient(54deg, rgba(160, 197, 255, 0) 24%, rgba(160, 197, 255, 0.12) 52%, rgba(160, 197, 255, 0) 80%),
+          radial-gradient(circle at 42% 84%, rgba(190, 218, 255, 0.2) 0 1px, transparent 1.7px),
+          radial-gradient(circle at 49% 88%, rgba(190, 218, 255, 0.18) 0 1px, transparent 1.8px),
+          radial-gradient(circle at 56% 82%, rgba(190, 218, 255, 0.16) 0 1px, transparent 1.7px),
+          radial-gradient(circle at 61% 90%, rgba(190, 218, 255, 0.14) 0 1px, transparent 1.8px);
+        opacity: 0.52;
+        z-index: 0;
+        pointer-events: none;
+        animation: lotusAmbientLift 18s ease-in-out infinite;
+      }
+      html[data-theme="dark"] .lotos-bg::before {
+        opacity: 0.26;
+        filter: brightness(1.02) contrast(1.3) saturate(1.12);
+      }
+      html[data-theme="dark"] .hero-shell.lotos-bg::before {
+        bottom: -16%;
+        background-position: center 114%;
+        background-size: auto 95%;
+        opacity: 0.19;
+      }
+      html[data-theme="dark"] .cases-section.lotos-bg::before {
+        top: auto;
+        bottom: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background-image: url("./assets/images/Lotos.png");
+        background-size: contain;
+        background-repeat: no-repeat;
+        background-position: center bottom;
+        transform: none;
+      }
+      html[data-theme="dark"] .cases-section.lotos-bg::after {
+        display: none;
+      }
+      html[data-theme="dark"] .finish-section.lotos-bg::before {
+        top: 29%;
+        bottom: auto;
+        left: 50%;
+        transform: translateX(-50%);
+        background-position: center bottom;
+      }
+      html[data-theme="dark"] .finish-title {
+        color: #f4f7ff;
+        font-weight: 780;
+      }
+      html[data-theme="dark"] .finish-subtitle {
+        color: #d6e2ff;
+      }
+      html[data-theme="dark"] .finish-note {
+        color: #e8f0ff;
+      }
+      html[data-theme="dark"] .finish-cta {
+        color: #fff;
+        box-shadow: 0 12px 24px rgba(95, 141, 255, 0.34);
+      }
+      html[data-theme="dark"] .finish-card-title {
+        color: #f3f7ff;
+      }
+      html[data-theme="dark"] .finish-card-desc {
+        color: #d7e2ff;
+      }
+      html[data-theme="dark"] .lotos-bg::after {
+        background:
+          linear-gradient(124deg, rgba(126, 168, 255, 0) 22%, rgba(126, 168, 255, 0.14) 50%, rgba(126, 168, 255, 0) 78%),
+          linear-gradient(56deg, rgba(137, 213, 255, 0) 24%, rgba(137, 213, 255, 0.1) 52%, rgba(137, 213, 255, 0) 80%),
+          radial-gradient(ellipse at 50% 74%, rgba(126, 168, 255, 0.16) 0%, rgba(126, 168, 255, 0) 52%),
+          radial-gradient(circle at 42% 84%, rgba(137, 213, 255, 0.16) 0 1px, transparent 1.8px),
+          radial-gradient(circle at 49% 88%, rgba(126, 168, 255, 0.14) 0 1px, transparent 1.8px),
+          radial-gradient(circle at 56% 82%, rgba(137, 213, 255, 0.14) 0 1px, transparent 1.8px),
+          radial-gradient(circle at 61% 90%, rgba(126, 168, 255, 0.12) 0 1px, transparent 1.8px);
+        opacity: 0.38;
+      }
+      .lotos-bg > * {
+        position: relative;
+        z-index: 1;
+      }
+      html[data-theme="dark"] .hero-shell,
+      html[data-theme="dark"] .cases-section,
+      html[data-theme="dark"] .gpt-showcase,
+      html[data-theme="dark"] .tg-showcase,
+      html[data-theme="dark"] .web-showcase,
+      html[data-theme="dark"] .app-showcase,
+      html[data-theme="dark"] .finish-section,
+      html[data-theme="dark"] .task-picker-section {
+        background:
+          radial-gradient(circle at 50% 12%, rgba(88, 131, 255, 0.22), transparent 44%),
+          linear-gradient(160deg, rgba(11, 24, 52, 0.9), rgba(9, 20, 44, 0.86));
+        border: 1px solid rgba(108, 148, 245, 0.34);
+        box-shadow:
+          inset 0 1px 0 rgba(190, 214, 255, 0.08),
+          0 20px 44px rgba(3, 9, 24, 0.54);
+      }
+      html[data-theme="dark"] .case-card,
+      html[data-theme="dark"] .task-card,
+      html[data-theme="dark"] .finish-card,
+      html[data-theme="dark"] .gpt-left,
+      html[data-theme="dark"] .tg-left,
+      html[data-theme="dark"] .web-left,
+      html[data-theme="dark"] .app-left {
+        background: linear-gradient(170deg, rgba(18, 37, 78, 0.68), rgba(15, 32, 70, 0.62));
+        border-color: rgba(116, 155, 249, 0.34);
+        box-shadow:
+          inset 0 1px 0 rgba(194, 217, 255, 0.1),
+          0 12px 28px rgba(2, 8, 22, 0.42);
+      }
+      html[data-theme="dark"] .case-card:hover,
+      html[data-theme="dark"] .task-card:hover {
+        border-color: rgba(122, 165, 255, 0.56);
+        box-shadow:
+          inset 0 1px 0 rgba(206, 226, 255, 0.14),
+          0 18px 32px rgba(2, 8, 22, 0.5);
+      }
+      html[data-theme="dark"] .cases-note,
+      html[data-theme="dark"] .cases-trust,
+      html[data-theme="dark"] .gpt-trust,
+      html[data-theme="dark"] .tg-trust,
+      html[data-theme="dark"] .web-trust,
+      html[data-theme="dark"] .app-trust {
+        color: #5f6f8f;
+      }
+      html[data-theme="dark"] .hero-image-wrap::after {
+        background: linear-gradient(to top, rgba(248, 250, 255, 0.08) 0%, transparent 38%);
+      }
+      html[data-theme="dark"] .hero-image {
+        filter: saturate(0.98) contrast(1.02);
+      }
+      html[data-theme="dark"] .cta-primary {
+        color: #fff;
+        box-shadow: 0 10px 22px rgba(95, 141, 255, 0.36);
+      }
+      html[data-theme="dark"] .cta-primary:hover {
+        box-shadow: 0 12px 26px rgba(95, 141, 255, 0.46);
+      }
+      html[data-theme="dark"] .cta-secondary {
+        color: #1f2d45;
+        border-color: rgba(115, 154, 244, 0.36);
+        background: linear-gradient(180deg, rgba(255, 255, 255, 0.72), rgba(245, 249, 255, 0.72));
+      }
+      html[data-theme="dark"] .cta-secondary:hover {
+        color: #133a9a;
+        border-color: rgba(95, 141, 255, 0.54);
+      }
+      html[data-theme="dark"] .hero-title,
+      html[data-theme="dark"] .cases-title,
+      html[data-theme="dark"] .finish-title,
+      html[data-theme="dark"] .gpt-title,
+      html[data-theme="dark"] .tg-title,
+      html[data-theme="dark"] .web-title,
+      html[data-theme="dark"] .app-title,
+      html[data-theme="dark"] .task-picker-title,
+      html[data-theme="dark"] .case-title,
+      html[data-theme="dark"] .task-card-title,
+      html[data-theme="dark"] .gpt-benefit-title,
+      html[data-theme="dark"] .tg-benefit-title,
+      html[data-theme="dark"] .web-benefit-title,
+      html[data-theme="dark"] .app-benefit-title {
+        color: #eaf1ff;
+      }
+      html[data-theme="dark"] .hero-subtitle,
+      html[data-theme="dark"] .cases-subtitle,
+      html[data-theme="dark"] .finish-subtitle,
+      html[data-theme="dark"] .gpt-lead,
+      html[data-theme="dark"] .tg-lead,
+      html[data-theme="dark"] .web-lead,
+      html[data-theme="dark"] .app-lead,
+      html[data-theme="dark"] .task-picker-subtitle,
+      html[data-theme="dark"] .case-desc,
+      html[data-theme="dark"] .task-card-desc,
+      html[data-theme="dark"] .gpt-benefit-desc,
+      html[data-theme="dark"] .tg-benefit-desc,
+      html[data-theme="dark"] .web-benefit-desc,
+      html[data-theme="dark"] .app-benefit-desc {
+        color: #afc0e4;
+      }
+      html[data-theme="dark"] .micro-proof,
+      html[data-theme="dark"] .case-meta,
+      html[data-theme="dark"] .finish-note,
+      html[data-theme="dark"] .task-card-list li,
+      html[data-theme="dark"] .task-card-cta,
+      html[data-theme="dark"] .cases-note,
+      html[data-theme="dark"] .cases-trust,
+      html[data-theme="dark"] .gpt-trust,
+      html[data-theme="dark"] .tg-trust,
+      html[data-theme="dark"] .web-trust,
+      html[data-theme="dark"] .app-trust {
+        color: #9eb2da;
+      }
+      html[data-theme="dark"] .cases-footer {
+        border-top-color: rgba(116, 154, 244, 0.26);
+      }
+      html[data-theme="dark"] .gpt-trust::before,
+      html[data-theme="dark"] .tg-trust::before,
+      html[data-theme="dark"] .web-trust::before,
+      html[data-theme="dark"] .app-trust::before,
+      html[data-theme="dark"] .micro-proof::before {
+        background: linear-gradient(90deg, rgba(96, 142, 255, 0.34), transparent);
+      }
+      html[data-theme="dark"] .case-meta::before {
+        background: rgba(96, 142, 255, 0.66);
+      }
+      html[data-theme="dark"] .task-card-cta {
+        border-color: rgba(118, 158, 252, 0.4);
+        background: linear-gradient(180deg, rgba(17, 35, 72, 0.74), rgba(13, 29, 62, 0.8));
+      }
+      html[data-theme="dark"] .demo-modal-card {
+        background: linear-gradient(168deg, rgba(13, 28, 58, 0.96), rgba(10, 24, 52, 0.96));
+        border-color: rgba(120, 160, 255, 0.32);
+      }
+      html[data-theme="dark"] .demo-subtitle,
+      html[data-theme="dark"] .legal-list li,
+      html[data-theme="dark"] .demo-legal-note,
+      html[data-theme="dark"] .demo-consent-footer {
+        color: #abc0e7;
+      }
+      html[data-theme="dark"] .demo-title,
+      html[data-theme="dark"] .demo-consent {
+        color: #eaf1ff;
+      }
+      html[data-theme="dark"] .demo-input,
+      html[data-theme="dark"] .demo-textarea,
+      html[data-theme="dark"] .legal-list li {
+        background: rgba(16, 34, 69, 0.72);
+        border-color: rgba(115, 154, 244, 0.34);
+        color: #dce7ff;
+      }
+      html[data-theme="dark"] .gpt-showcase .gpt-benefit {
+        background: rgba(255, 255, 255, 0.08);
+        border: 1px solid rgba(160, 190, 255, 0.24);
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+        box-shadow:
+          inset 0 1px 0 rgba(215, 229, 255, 0.08),
+          0 8px 18px rgba(3, 10, 28, 0.24);
+      }
+      html[data-theme="dark"] .gpt-showcase .gpt-benefit:hover {
+        background: rgba(255, 255, 255, 0.12);
+        border-color: rgba(120, 160, 255, 0.45);
+      }
+      html[data-theme="dark"] .gpt-showcase .gpt-benefit-title {
+        color: #f5f8ff;
+      }
+      html[data-theme="dark"] .gpt-showcase .gpt-benefit-desc {
+        color: #c8d4ea;
+      }
+      html[data-theme="dark"] .gpt-showcase .gpt-lead {
+        color: #9faecc;
+      }
+      html[data-theme="dark"] .hero-title,
+      html[data-theme="dark"] .cases-title,
+      html[data-theme="dark"] .gpt-title,
+      html[data-theme="dark"] .tg-title,
+      html[data-theme="dark"] .web-title,
+      html[data-theme="dark"] .app-title,
+      html[data-theme="dark"] .task-picker-title {
+        color: #eef4ff;
+        font-weight: 760;
+      }
+      html[data-theme="dark"] .hero-subtitle,
+      html[data-theme="dark"] .cases-subtitle,
+      html[data-theme="dark"] .gpt-subtitle,
+      html[data-theme="dark"] .tg-subtitle,
+      html[data-theme="dark"] .web-subtitle,
+      html[data-theme="dark"] .app-subtitle,
+      html[data-theme="dark"] .task-picker-subtitle,
+      html[data-theme="dark"] .gpt-lead,
+      html[data-theme="dark"] .tg-lead,
+      html[data-theme="dark"] .web-lead,
+      html[data-theme="dark"] .app-lead {
+        color: #c2cdea;
+        line-height: 1.52;
+      }
+      html[data-theme="dark"] .gpt-showcase .gpt-benefit-title,
+      html[data-theme="dark"] .tg-showcase .tg-benefit-title,
+      html[data-theme="dark"] .web-showcase .web-benefit-title,
+      html[data-theme="dark"] .app-showcase .app-benefit-title {
+        color: #f3f7ff;
+        font-weight: 700;
+      }
+      html[data-theme="dark"] .gpt-showcase .gpt-benefit-desc,
+      html[data-theme="dark"] .tg-showcase .tg-benefit-desc,
+      html[data-theme="dark"] .web-showcase .web-benefit-desc,
+      html[data-theme="dark"] .app-showcase .app-benefit-desc {
+        color: #d7e2ff;
+      }
+      html[data-theme="dark"] .gpt-panel,
+      html[data-theme="dark"] .tg-panel,
+      html[data-theme="dark"] .web-panel,
+      html[data-theme="dark"] .app-panel {
+        color: #eaf1ff;
+      }
+      html[data-theme="dark"] .msg,
+      html[data-theme="dark"] .tg-msg,
+      html[data-theme="dark"] .panel-value,
+      html[data-theme="dark"] .gpt-name,
+      html[data-theme="dark"] .web-h1,
+      html[data-theme="dark"] .app-widget-val,
+      html[data-theme="dark"] .app-assistant-title,
+      html[data-theme="dark"] .app-assistant-body,
+      html[data-theme="dark"] .tg-flow-cta-btn {
+        color: #eaf1ff;
+      }
+      html[data-theme="dark"] .panel-status,
+      html[data-theme="dark"] .tg-title-mini,
+      html[data-theme="dark"] .app-title-mini,
+      html[data-theme="dark"] .gpt-role,
+      html[data-theme="dark"] .panel-label,
+      html[data-theme="dark"] .app-widget-label,
+      html[data-theme="dark"] .app-progress-meta,
+      html[data-theme="dark"] .tg-tag,
+      html[data-theme="dark"] .gpt-chip,
+      html[data-theme="dark"] .tg-action,
+      html[data-theme="dark"] .web-tag,
+      html[data-theme="dark"] .app-ai-chip {
+        color: #b8c6e8;
+      }
+      html[data-theme="dark"] .panel-label,
+      html[data-theme="dark"] .app-activity-title {
+        color: #8fa3d9;
+      }
+      html[data-theme="dark"] .cta-primary,
+      html[data-theme="dark"] .cases-btn,
+      html[data-theme="dark"] .gpt-cta,
+      html[data-theme="dark"] .tg-cta,
+      html[data-theme="dark"] .web-cta,
+      html[data-theme="dark"] .app-cta {
+        color: #ffffff;
+      }
+      html[data-theme="dark"] .cta-secondary {
+        color: #dce7ff;
+      }
+      html[data-theme="dark"] .cta-secondary:hover,
+      html[data-theme="dark"] .control-btn:hover,
+      html[data-theme="dark"] .task-card:hover .task-card-cta,
+      html[data-theme="dark"] .case-card:hover .case-title {
+        color: #eef4ff;
+      }
+      html[data-theme="dark"] .gpt-benefit,
+      html[data-theme="dark"] .tg-benefit,
+      html[data-theme="dark"] .web-benefit,
+      html[data-theme="dark"] .app-benefit {
+        background: rgba(255, 255, 255, 0.04);
+        border: 1px solid rgba(160, 190, 255, 0.2);
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+        box-shadow:
+          inset 0 1px 0 rgba(215, 229, 255, 0.06),
+          0 6px 14px rgba(3, 10, 28, 0.2);
+      }
+      html[data-theme="dark"] .gpt-benefit:hover,
+      html[data-theme="dark"] .tg-benefit:hover,
+      html[data-theme="dark"] .web-benefit:hover,
+      html[data-theme="dark"] .app-benefit:hover {
+        background: rgba(255, 255, 255, 0.09);
+        border-color: rgba(120, 160, 255, 0.45);
+      }
+      html[data-theme="dark"] .gpt-benefit-title,
+      html[data-theme="dark"] .tg-benefit-title,
+      html[data-theme="dark"] .web-benefit-title,
+      html[data-theme="dark"] .app-benefit-title,
+      html[data-theme="dark"] .finish-card-title {
+        color: #f5f8ff;
+        font-weight: 700;
+      }
+      html[data-theme="dark"] .gpt-benefit-desc,
+      html[data-theme="dark"] .tg-benefit-desc,
+      html[data-theme="dark"] .web-benefit-desc,
+      html[data-theme="dark"] .app-benefit-desc,
+      html[data-theme="dark"] .finish-card-desc {
+        color: #d7e2ff;
+      }
+      html[data-theme="light"] .gpt-benefit-title,
+      html[data-theme="light"] .tg-benefit-title,
+      html[data-theme="light"] .web-benefit-title,
+      html[data-theme="light"] .app-benefit-title,
+      html[data-theme="light"] .finish-card-title {
+        color: #1d2a42;
+      }
+      html[data-theme="light"] .gpt-benefit-desc,
+      html[data-theme="light"] .tg-benefit-desc,
+      html[data-theme="light"] .web-benefit-desc,
+      html[data-theme="light"] .app-benefit-desc,
+      html[data-theme="light"] .finish-card-desc {
+        color: #4b5978;
+        line-height: 1.44;
+      }
+
+      .task-picker-header,
+      .task-picker-grid {
+        position: relative;
+        z-index: 1;
+      }
+
+      .task-picker-title {
+        margin: 0;
+        color: var(--title);
+        font-size: clamp(27px, 3.2vw, 40px);
+        line-height: 1.08;
+        letter-spacing: -0.02em;
+        font-weight: 650;
+      }
+
+      .task-picker-subtitle {
+        margin: 10px 0 0;
+        color: var(--muted);
+        font-size: clamp(14px, 1.4vw, 17px);
+        line-height: 1.45;
+      }
+
+      .task-picker-grid {
+        margin-top: 16px;
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+      }
+
+      .task-card {
+        text-decoration: none;
+        color: inherit;
+        border-radius: 16px;
+        padding: 16px 16px 14px;
+        border: 1px solid color-mix(in srgb, var(--primary) 22%, var(--border));
+        background: linear-gradient(170deg, color-mix(in srgb, var(--surface) 86%, transparent), color-mix(in srgb, var(--surface) 68%, transparent));
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16), 0 10px 24px rgba(18, 26, 43, 0.09);
+        transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+        position: relative;
+        padding-right: 32px;
+        padding-bottom: 30px;
+      }
+
+      .task-card:hover {
+        transform: translateY(-5px);
+        border-color: color-mix(in srgb, var(--primary) 52%, var(--border));
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18), 0 16px 30px rgba(18, 26, 43, 0.14);
+      }
+
+      .task-card-title {
+        margin: 0;
+        font-size: 19px;
+        font-weight: 650;
+        color: var(--title);
+        line-height: 1.22;
+      }
+
+      .task-card-desc {
+        margin: 8px 0 0;
+        font-size: 13px;
+        color: var(--muted);
+        line-height: 1.42;
+      }
+
+      .task-card-list {
+        margin: 10px 0 0;
+        padding: 0;
+        list-style: none;
+        display: grid;
+        gap: 6px;
+      }
+
+      .task-card-list li {
+        font-size: 12px;
+        color: color-mix(in srgb, var(--muted) 88%, var(--primary) 12%);
+        line-height: 1.36;
+      }
+
+      .task-card-list li::before {
+        content: "— ";
+        color: color-mix(in srgb, var(--primary) 66%, var(--text));
+      }
+
+      .task-card-cta {
+        margin-top: 10px;
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        font-size: 13px;
+        font-weight: 650;
+        color: color-mix(in srgb, var(--primary) 88%, var(--text));
+      }
+
+      .task-card-cta::after {
+        content: "→";
+        transition: transform 0.2s ease;
+      }
+
+      .task-card:hover .task-card-cta::after {
+        transform: translateX(3px);
+      }
+      .task-card-cta {
+        border: 1px solid color-mix(in srgb, var(--primary) 30%, transparent);
+        background: linear-gradient(180deg, color-mix(in srgb, var(--surface) 96%, transparent), color-mix(in srgb, var(--surface) 88%, transparent));
+        border-radius: 10px;
+        padding: 8px 12px;
+        cursor: pointer;
+      }
+
+      .demo-modal {
+        position: fixed;
+        inset: 0;
+        display: none;
+        align-items: center;
+        justify-content: center;
+        z-index: 120;
+        padding: 20px;
+      }
+      .demo-modal.open { display: flex; }
+      .demo-modal-backdrop {
+        position: absolute;
+        inset: 0;
+        background: rgba(12, 20, 36, 0.42);
+        backdrop-filter: blur(4px);
+      }
+      .demo-modal-card {
+        position: relative;
+        width: min(520px, 100%);
+        border-radius: 16px;
+        padding: 16px;
+        border: 1px solid color-mix(in srgb, var(--primary) 22%, var(--border));
+        background: linear-gradient(168deg, color-mix(in srgb, var(--surface) 96%, transparent), var(--surface));
+        box-shadow: 0 22px 44px rgba(10, 16, 29, 0.25);
+      }
+      .demo-close {
+        position: absolute;
+        right: 10px;
+        top: 10px;
+        border: 1px solid color-mix(in srgb, var(--border) 80%, transparent);
+        background: color-mix(in srgb, var(--surface) 90%, transparent);
+        border-radius: 9px;
+        width: 30px;
+        height: 30px;
+        cursor: pointer;
+      }
+      .demo-title { margin: 0; font-size: 20px; color: var(--title); }
+      .demo-subtitle { margin: 8px 0 0; font-size: 13px; color: var(--muted); }
+      .demo-step { margin-top: 12px; }
+      .demo-step[hidden] { display: none; }
+      .legal-list {
+        margin: 0;
+        padding: 0;
+        list-style: none;
+        display: grid;
+        gap: 6px;
+      }
+      .legal-list li {
+        font-size: 13px;
+        color: var(--muted);
+        border: 1px solid color-mix(in srgb, var(--border) 84%, transparent);
+        border-radius: 10px;
+        padding: 8px 10px;
+        background: color-mix(in srgb, var(--surface) 94%, transparent);
+      }
+      .legal-links {
+        margin-top: 8px;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+      .legal-link-btn {
+        text-decoration: none;
+        border: 1px solid color-mix(in srgb, var(--primary) 28%, var(--border));
+        background: color-mix(in srgb, var(--surface) 94%, transparent);
+        color: color-mix(in srgb, var(--primary) 86%, var(--text));
+        border-radius: 10px;
+        padding: 7px 10px;
+        font: inherit;
+        font-size: 12px;
+        font-weight: 650;
+        cursor: pointer;
+      }
+      .demo-consent {
+        margin-top: 10px;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 13px;
+        color: var(--title);
+      }
+      .demo-next {
+        margin-top: 12px;
+        border: none;
+        border-radius: 10px;
+        padding: 9px 14px;
+        font: inherit;
+        font-weight: 650;
+        color: #fff;
+        background: var(--primary);
+        cursor: pointer;
+      }
+      .demo-next:disabled {
+        opacity: 0.48;
+        cursor: not-allowed;
+      }
+      .demo-form { margin-top: 12px; display: grid; gap: 8px; }
+      .demo-input, .demo-textarea {
+        width: 100%;
+        border: 1px solid color-mix(in srgb, var(--border) 84%, transparent);
+        border-radius: 10px;
+        padding: 10px 12px;
+        font: inherit;
+        color: var(--text);
+        background: color-mix(in srgb, var(--surface) 94%, transparent);
+      }
+      .demo-textarea { min-height: 96px; resize: vertical; }
+      .demo-submit {
+        justify-self: start;
+        border: none;
+        border-radius: 10px;
+        padding: 9px 14px;
+        font: inherit;
+        font-weight: 650;
+        color: #fff;
+        background: var(--primary);
+        cursor: pointer;
+      }
+      .demo-legal-note {
+        margin: 2px 0 0;
+        font-size: 11px;
+        color: color-mix(in srgb, var(--muted) 88%, var(--primary) 12%);
+      }
+      .demo-consent-footer {
+        margin: 8px 0 0;
+        font-size: 11px;
+        color: color-mix(in srgb, var(--muted) 88%, var(--primary) 12%);
+        line-height: 1.35;
+      }
+
+      .cases-header, .cases-grid, .cases-footer { position: relative; z-index: 1; }
+      .cases-title, .gpt-title, .tg-title, .web-title, .app-title {
+        margin: 0;
+        color: var(--title);
+        font-size: clamp(27px, 3.2vw, 40px);
+        line-height: 1.08;
+        letter-spacing: -0.02em;
+        font-weight: 650;
+      }
+      .cases-subtitle, .gpt-subtitle, .tg-subtitle, .web-subtitle, .app-subtitle {
+        margin: 10px 0 0;
+        color: var(--muted);
+        font-size: clamp(14px, 1.4vw, 17px);
+        line-height: 1.45;
+      }
+      .cases-grid {
+        margin-top: 16px;
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+      }
+      .case-card {
+        text-decoration: none;
+        color: inherit;
+        border-radius: 16px;
+        padding: 14px 14px 12px;
+        min-height: 146px;
+        border: 1px solid color-mix(in srgb, var(--border) 80%, transparent);
+        background: linear-gradient(170deg, color-mix(in srgb, var(--surface) 86%, transparent), color-mix(in srgb, var(--surface) 68%, transparent));
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16), 0 10px 24px rgba(18, 26, 43, 0.09);
+        transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease;
+        position: relative;
+        padding-right: 30px;
+        padding-bottom: 28px;
+      }
+      .case-card:hover { transform: translateY(-5px); border-color: color-mix(in srgb, var(--primary) 48%, var(--border)); }
+      .section-next-arrow {
+        position: absolute;
+        left: 50%;
+        bottom: -10px;
+        transform: translateX(-50%);
+        width: 34px;
+        height: 34px;
+        border-radius: 999px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        text-decoration: none;
+        font-size: 17px;
+        font-weight: 700;
+        line-height: 1;
+        color: color-mix(in srgb, var(--primary) 88%, #203158);
+        border: 1px solid color-mix(in srgb, var(--primary) 34%, transparent);
+        background: linear-gradient(180deg, color-mix(in srgb, var(--surface) 96%, transparent), color-mix(in srgb, var(--surface) 84%, transparent));
+        box-shadow:
+          inset 0 1px 0 rgba(255, 255, 255, 0.62),
+          0 8px 18px color-mix(in srgb, var(--primary) 18%, transparent);
+        opacity: 0.88;
+        z-index: 8;
+        transition: transform .24s ease, opacity .24s ease, box-shadow .24s ease, color .24s ease;
+        animation: nextArrowFloat 2.8s ease-in-out infinite;
+      }
+      .section-next-arrow:hover,
+      .section-next-arrow:focus-visible {
+        opacity: 1;
+        transform: translateX(-50%) translateY(2px);
+        color: color-mix(in srgb, var(--primary) 100%, #122b61);
+        box-shadow:
+          inset 0 1px 0 rgba(255, 255, 255, 0.7),
+          0 10px 20px color-mix(in srgb, var(--primary) 30%, transparent);
+      }
+      .section-next-arrow:active {
+        transform: translateX(-50%) translateY(3px);
+      }
+      #hero-start .section-next-arrow,
+      #projects .section-next-arrow,
+      #task-picker .section-next-arrow,
+      #final-section .section-next-arrow {
+        bottom: 14px;
+      }
+      html[data-theme="dark"] .section-next-arrow {
+        color: #e4edff;
+        border-color: rgba(128, 166, 255, 0.44);
+        background: linear-gradient(180deg, rgba(17, 34, 68, 0.82), rgba(12, 26, 56, 0.88));
+        box-shadow:
+          inset 0 1px 0 rgba(190, 213, 255, 0.24),
+          0 10px 20px rgba(4, 12, 30, 0.46);
+      }
+      @keyframes nextArrowFloat {
+        0%,
+        100% {
+          transform: translateX(-50%) translateY(0);
+        }
+        50% {
+          transform: translateX(-50%) translateY(3px);
+        }
+      }
+      .case-icon {
+        width: 34px; height: 34px; border-radius: 11px; display: inline-flex; align-items: center; justify-content: center;
+        margin-bottom: 8px; color: color-mix(in srgb, var(--primary) 84%, var(--text));
+        border: 1px solid color-mix(in srgb, var(--primary) 34%, transparent);
+      }
+      .case-icon svg { width: 16px; height: 16px; stroke: currentColor; fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+      .case-title { margin: 0; font-size: 17px; font-weight: 640; line-height: 1.25; color: var(--title); }
+      .case-desc { margin: 7px 0 0; font-size: 12px; line-height: 1.4; color: var(--muted); max-width: 36ch; }
+      .case-meta { margin-top: 8px; display: inline-flex; align-items: center; gap: 8px; font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: color-mix(in srgb, var(--muted) 82%, var(--primary) 18%); }
+      .case-meta::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: color-mix(in srgb, var(--primary) 54%, transparent); }
+      .cases-footer { margin-top: auto; padding-top: 8px; border-top: 1px solid color-mix(in srgb, var(--primary) 18%, transparent); }
+      .cases-note, .cases-trust { margin: 0; font-size: 12px; color: color-mix(in srgb, var(--muted) 90%, var(--primary) 10%); }
+      .cases-trust { margin-top: 6px; }
+      .cases-btn, .gpt-cta, .tg-cta, .web-cta, .app-cta {
+        display: inline-block; margin-top: 8px; text-decoration: none; font-size: 14px; font-weight: 650;
+        color: #fff; background: var(--primary); border-radius: 10px; padding: 9px 14px; border: none; cursor: pointer;
+      }
+
+      .gpt-showcase, .tg-showcase, .web-showcase, .app-showcase {
+        margin-top: 30px;
+        padding: 24px;
+        border-radius: 22px;
+        min-height: calc(100vh - 180px);
+        display: flex;
+        flex-direction: column;
+        scroll-margin-top: 96px;
+        position: relative;
+        overflow: hidden;
+        background:
+          radial-gradient(circle at 50% 68%, rgba(128, 170, 255, 0.24) 0%, rgba(128, 170, 255, 0) 56%),
+          linear-gradient(160deg, rgba(255, 255, 255, 0.88), rgba(246, 250, 255, 0.82));
+        box-shadow:
+          inset 0 1px 0 rgba(255, 255, 255, 0.62),
+          0 18px 44px rgba(18, 26, 43, 0.14);
+        border: 1px solid rgba(170, 190, 255, 0.24);
+      }
+      .gpt-showcase::before, .tg-showcase::before, .web-showcase::before, .app-showcase::before {
+        content: "";
+        position: absolute;
+        top: auto;
+        bottom: -8%;
+        left: 16%;
+        width: 68%;
+        height: 100%;
+        background:
+          radial-gradient(circle at 50% 64%, rgba(156, 194, 255, 0.38) 0%, rgba(156, 194, 255, 0) 42%),
+          url("./Lotos.png") center 112% / 88% auto no-repeat;
+        opacity: 0.86;
+        filter: brightness(1.16) contrast(1.2) saturate(1.26);
+        pointer-events: none;
+        z-index: 0;
+      }
+      .gpt-showcase::after, .tg-showcase::after, .web-showcase::after, .app-showcase::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background:
+          radial-gradient(circle at 42% 62%, rgba(198, 224, 255, 0.3) 0 1px, transparent 1.7px),
+          radial-gradient(circle at 48% 58%, rgba(198, 224, 255, 0.26) 0 1px, transparent 1.8px),
+          radial-gradient(circle at 57% 66%, rgba(198, 224, 255, 0.24) 0 1px, transparent 1.8px),
+          radial-gradient(circle at 62% 60%, rgba(198, 224, 255, 0.2) 0 1px, transparent 1.7px);
+        opacity: 0.58;
+        pointer-events: none;
+        z-index: 0;
+        animation: lotusAmbientLift 16s ease-in-out infinite;
+      }
+      .gpt-showcase::before,
+      .tg-showcase::before,
+      .web-showcase::before,
+      .app-showcase::before,
+      .gpt-showcase::after,
+      .tg-showcase::after,
+      .web-showcase::after,
+      .app-showcase::after {
+        display: none;
+      }
+      .gpt-showcase > *, .tg-showcase > *, .web-showcase > *, .app-showcase > * {
+        position: relative;
+        z-index: 1;
+      }
+      html[data-theme="dark"] .gpt-showcase::before,
+      html[data-theme="dark"] .tg-showcase::before,
+      html[data-theme="dark"] .web-showcase::before,
+      html[data-theme="dark"] .app-showcase::before {
+        background:
+          linear-gradient(122deg, rgba(126, 168, 255, 0) 22%, rgba(126, 168, 255, 0.14) 50%, rgba(126, 168, 255, 0) 78%),
+          linear-gradient(58deg, rgba(137, 213, 255, 0) 24%, rgba(137, 213, 255, 0.11) 52%, rgba(137, 213, 255, 0) 80%),
+          url("./Lotos.png") center 112% / 88% auto no-repeat;
+        opacity: 0.34;
+        filter: brightness(1.01) contrast(1.28) saturate(1.1);
+      }
+      html[data-theme="dark"] .gpt-showcase::after,
+      html[data-theme="dark"] .tg-showcase::after,
+      html[data-theme="dark"] .web-showcase::after,
+      html[data-theme="dark"] .app-showcase::after {
+        background:
+          radial-gradient(circle at 42% 62%, rgba(137, 213, 255, 0.16) 0 1px, transparent 1.8px),
+          radial-gradient(circle at 48% 58%, rgba(126, 168, 255, 0.14) 0 1px, transparent 1.8px),
+          radial-gradient(circle at 57% 66%, rgba(137, 213, 255, 0.13) 0 1px, transparent 1.8px),
+          radial-gradient(circle at 62% 60%, rgba(126, 168, 255, 0.11) 0 1px, transparent 1.8px);
+        opacity: 0.28;
+      }
+
+      .gpt-layout, .tg-layout, .web-layout, .app-layout {
+        margin-top: 16px;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+        align-items: stretch;
+      }
+      .gpt-left, .tg-left, .web-left, .app-left {
+        border: 1px solid rgba(170, 190, 255, 0.22);
+        border-radius: 16px;
+        padding: 16px;
+        background: rgba(255, 255, 255, 0.68);
+        backdrop-filter: blur(16px);
+        -webkit-backdrop-filter: blur(16px);
+        box-shadow:
+          inset 0 1px 0 rgba(255, 255, 255, 0.58),
+          0 12px 28px rgba(30, 44, 82, 0.12);
+      }
+      .gpt-lead, .tg-lead, .web-lead, .app-lead { margin: 0 0 9px; font-size: 14px; line-height: 1.44; color: var(--muted); }
+      .gpt-benefits, .tg-benefits, .web-benefits, .app-benefits { margin: 0; padding: 0; list-style: none; display: grid; gap: 7px; }
+      .gpt-benefit, .tg-benefit, .web-benefit, .app-benefit {
+        padding: 7px 9px; border-radius: 11px; border: 1px solid rgba(171, 192, 239, 0.28);
+        background: linear-gradient(165deg, rgba(255, 255, 255, 0.74), rgba(247, 251, 255, 0.66));
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.62), 0 8px 18px rgba(31, 47, 91, 0.08);
+        position: relative;
+        padding-right: 24px;
+      }
+      .gpt-benefit-title, .tg-benefit-title, .web-benefit-title, .app-benefit-title { margin: 0; font-size: 13px; font-weight: 640; color: var(--title); }
+      .gpt-benefit-desc, .tg-benefit-desc, .web-benefit-desc, .app-benefit-desc { margin: 3px 0 0; font-size: 12px; line-height: 1.38; color: var(--muted); }
+
+      .gpt-panel, .tg-panel, .web-panel, .app-panel {
+        border-radius: 16px;
+        border: 1px solid rgba(111, 152, 255, 0.34);
+        background:
+          radial-gradient(circle at 18% 8%, rgba(82, 129, 255, 0.24), transparent 34%),
+          radial-gradient(circle at 86% 100%, rgba(70, 116, 234, 0.28), transparent 38%),
+          linear-gradient(165deg, #0d1e3d, #0a1632 50%, #0a1330);
+        box-shadow:
+          inset 0 1px 0 rgba(198, 217, 255, 0.12),
+          inset 0 0 26px rgba(70, 118, 240, 0.16),
+          0 16px 34px rgba(4, 12, 34, 0.5),
+          0 0 24px rgba(66, 118, 244, 0.22);
+        padding: 10px;
+        color: #dce7ff;
+      }
+      .panel-top, .tg-top, .app-topbar { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; }
+      .panel-status, .tg-title-mini, .app-title-mini { font-size: 11px; letter-spacing: .03em; color: #c9d5ee; }
+      .panel-badge, .tg-live-pill, .app-live { font-size: 10px; border-radius: 999px; padding: 3px 8px; background: rgba(95,141,255,.2); border: 1px solid rgba(138,170,255,.35); }
+      .gpt-profile { margin-top: 8px; border-radius: 11px; padding: 8px; background: rgba(118,145,203,.14); border: 1px solid rgba(162,184,226,.2); }
+      .gpt-profile-top { display:flex; align-items:center; gap:9px; }
+      .gpt-avatar { width:32px; height:32px; border-radius:50%; display:inline-flex; align-items:center; justify-content:center; font-size:11px; font-weight:700; background: radial-gradient(circle at 30% 26%, rgba(124,163,255,.55), rgba(70,100,188,.36)); }
+      .gpt-name { display:block; font-size:12px; font-weight:640; color:#e8efff; }
+      .gpt-role { display:block; font-size:10px; color:#adbfdf; text-transform:uppercase; letter-spacing:.05em; }
+      .gpt-task-chips { margin-top: 8px; display:flex; flex-wrap:wrap; gap:5px; }
+      .gpt-chip, .tg-action, .web-tag, .app-ai-chip { font-size:10px; border-radius:999px; padding:4px 8px; background: rgba(95,141,255,.15); border: 1px solid rgba(125,162,255,.26); color:#d5e1fb; }
+      .panel-thread, .tg-chat { display:grid; gap:6px; }
+      .msg, .tg-msg { border-radius:10px; padding:7px 8px; font-size:12px; line-height:1.35; }
+      .msg.client, .tg-msg.user { background: rgba(130,150,188,.16); border:1px solid rgba(159,177,213,.16); }
+      .msg.agent, .tg-msg.bot { background: rgba(95,141,255,.2); border:1px solid rgba(126,160,255,.3); }
+      .panel-grid { margin-top:8px; display:grid; grid-template-columns:1fr 1fr; gap:6px; }
+      .panel-cell { border-radius:9px; padding:7px 8px; background: rgba(130,150,188,.12); border:1px solid rgba(166,184,220,.14); }
+      .panel-label { display:block; font-size:10px; text-transform:uppercase; letter-spacing:.06em; color:#9fb0d4; }
+      .panel-value { display:block; margin-top:3px; font-size:12px; color:#e8efff; }
+      .tg-tags, .tg-actions, .web-metrics { display:flex; flex-wrap:wrap; gap:6px; margin-top:7px; }
+      .tg-tag { font-size:10px; border-radius:999px; padding:4px 8px; background: rgba(133,152,188,.14); border:1px solid rgba(161,180,216,.22); color: rgba(226,234,255,.88); }
+      .tg-tag-accent { background: rgba(95,141,255,.22); border-color: rgba(138,170,255,.38); }
+      .tg-steps { display:flex; align-items:center; gap:4px; margin-top:8px; margin-bottom:8px; flex-wrap:wrap; }
+      .tg-step { display:inline-flex; align-items:center; gap:5px; font-size:10px; padding:5px 8px; border-radius:8px; background: rgba(14,22,38,.65); border:1px solid rgba(154,179,230,.14); }
+      .tg-step-dot { width:6px; height:6px; border-radius:50%; background: currentColor; opacity:.85; }
+      .tg-auto-strip { margin-top:8px; border-radius:9px; padding:6px 8px; font-size:10px; line-height:1.35; background: rgba(95,141,255,.12); border:1px dashed rgba(138,170,255,.35); }
+      .tg-flow-cta { margin-top:8px; }
+      .tg-flow-cta-btn { display:block; width:100%; text-align:center; font-size:12px; font-weight:650; color:#0b1020; border-radius:10px; padding:9px 10px; background: linear-gradient(180deg,#e8f0ff,#c9d9fc); }
+      .web-screen, .app-screen { border-radius:12px; border:1px solid rgba(162,184,226,.2); background: rgba(17,29,48,.64); padding:9px; }
+      .web-hero-mini { border-radius:10px; border:1px solid rgba(154,179,230,.2); background: rgba(95,141,255,.16); padding:9px; }
+      .web-pill { display:inline-block; font-size:10px; border-radius:999px; padding:3px 7px; background: rgba(117,152,255,.22); }
+      .web-h1 { margin:7px 0 0; font-size:13px; line-height:1.35; color:#e8efff; }
+      .web-row { margin-top:8px; display:grid; grid-template-columns:1fr 1fr; gap:6px; }
+      .web-card-mini, .app-mini-card { border-radius:9px; padding:7px 8px; background: rgba(127,148,186,.14); border:1px solid rgba(161,180,216,.18); font-size:11px; color:#d9e4fb; }
+      .app-widgets { display:grid; grid-template-columns:repeat(3,1fr); gap:6px; }
+      .app-widget { border-radius:9px; padding:7px 8px; background: rgba(127,148,186,.12); border:1px solid rgba(161,180,216,.16); }
+      .app-widget-label { margin:0; font-size:9px; color: rgba(214,224,246,.65); }
+      .app-widget-val { margin:4px 0 0; font-size:13px; font-weight:650; color:#f0f5ff; }
+      .app-progress-wrap { margin-top:8px; border-radius:10px; padding:8px 9px; border:1px solid rgba(154,179,230,.18); background: rgba(95,141,255,.1); }
+      .app-progress-head { display:flex; justify-content:space-between; gap:8px; margin-bottom:6px; }
+      .app-progress-label { margin:0; font-size:11px; color:#d9e4fb; }
+      .app-progress-meta { font-size:10px; color: rgba(214,224,246,.72); }
+      .app-progress-track { height:6px; border-radius:999px; background: rgba(133,152,188,.18); overflow:hidden; }
+      .app-progress-fill { height:100%; width:72%; border-radius:inherit; background: linear-gradient(90deg,#6f9bff,#a9c4ff); }
+      .app-main-grid { margin-top:8px; display:grid; grid-template-columns:1fr 1fr; gap:7px; }
+      .app-mini-cards { display:grid; gap:6px; }
+      .app-activity { border-radius:10px; padding:8px; border:1px solid rgba(154,179,230,.16); background: rgba(14,22,38,.55); }
+      .app-activity-title { margin:0 0 6px; font-size:10px; font-weight:650; color: rgba(214,224,246,.85); }
+      .app-activity-item { font-size:10px; line-height:1.38; color: rgba(214,224,246,.78); padding:5px 6px; border-radius:7px; margin-top:5px; background: rgba(95,141,255,.08); border:1px solid rgba(125,162,255,.14); }
+      .app-assistant { margin-top:8px; border-radius:10px; padding:8px; border:1px solid rgba(154,179,230,.22); background: linear-gradient(145deg, rgba(95,141,255,.18), rgba(17,29,48,.55)); }
+      .app-assistant-head { display:flex; align-items:center; gap:6px; margin-bottom:6px; }
+      .app-assistant-badge { font-size:9px; font-weight:650; letter-spacing:.06em; border-radius:999px; padding:2px 7px; background: rgba(117,152,255,.28); color:#c9d9ff; }
+      .app-assistant-title { margin:0; font-size:11px; font-weight:650; color:#e8efff; }
+      .app-assistant-body { margin:0; font-size:11px; line-height:1.42; color:#d8e4ff; }
+      .app-ai-chips { margin-top:7px; display:flex; flex-wrap:wrap; gap:6px; }
+      .gpt-trust, .tg-trust, .web-trust, .app-trust {
+        margin: auto 0 0;
+        font-size: 13px;
+        font-weight: 700;
+        color: color-mix(in srgb, var(--muted) 90%, var(--primary) 10%);
+        position: relative;
+        padding-top: 8px;
+      }
+      .gpt-trust::before, .tg-trust::before, .web-trust::before, .app-trust::before {
+        content: "";
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: min(560px, 94%);
+        height: 1px;
+        background: linear-gradient(90deg, color-mix(in srgb, var(--primary) 28%, transparent), transparent);
+        opacity: 0.55;
+      }
+
+      @keyframes gridDrift {
+        0% {
+          transform: translate3d(0, 0, 0);
+        }
+        100% {
+          transform: translate3d(-10px, 8px, 0);
+        }
+      }
+
+      @keyframes lineDrift {
+        0% {
+          transform: translate3d(0, 0, 0) scale(1);
+        }
+        100% {
+          transform: translate3d(10px, -8px, 0) scale(1.02);
+        }
+      }
+
+      @keyframes particleFloat {
+        0% {
+          transform: translate3d(0, 0, 0);
+        }
+        100% {
+          transform: translate3d(38px, -28px, 0);
+        }
+      }
+
+      @keyframes nodePulse {
+        0%,
+        100% {
+          opacity: 0.27;
+        }
+        50% {
+          opacity: 0.38;
+        }
+      }
+
+      @keyframes ambientShift {
+        0% {
+          transform: translate3d(0, 0, 0);
+          opacity: 0.5;
+        }
+        100% {
+          transform: translate3d(10px, -12px, 0);
+          opacity: 0.68;
+        }
+      }
+
+      @keyframes titleGlow {
+        0%,
+        100% {
+          opacity: 0.52;
+          transform: translate3d(0, 0, 0);
+        }
+        50% {
+          opacity: 0.68;
+          transform: translate3d(6px, -4px, 0);
+        }
+      }
+
+      @keyframes softAmbientDrift {
+        0% {
+          transform: translate3d(0, 0, 0);
+          opacity: 0.4;
+        }
+        100% {
+          transform: translate3d(10px, -8px, 0);
+          opacity: 0.5;
+        }
+      }
+
+      @keyframes orbitSpin {
+        0% {
+          transform: rotate(0deg);
+        }
+        100% {
+          transform: rotate(360deg);
+        }
+      }
+
+      @keyframes photoGlowPulse {
+        0%,
+        100% {
+          opacity: 0.34;
+        }
+        50% {
+          opacity: 0.48;
+        }
+      }
+
+      @keyframes lineBreath {
+        0%,
+        100% {
+          opacity: 0.24;
+        }
+        50% {
+          opacity: 0.42;
+        }
+      }
+
+      @keyframes dotBlink {
+        0%,
+        100% {
+          opacity: 0.4;
+          transform: translateY(0);
+        }
+        50% {
+          opacity: 0.9;
+          transform: translateY(-1px);
+        }
+      }
+
+      @keyframes lotusAmbientLift {
+        0%,
+        100% {
+          transform: translateY(0);
+          opacity: 0.4;
+        }
+        50% {
+          transform: translateY(-4px);
+          opacity: 0.54;
+        }
+      }
+
+      @media (max-width: 900px) {
+        .header-inner,
+        .page {
+          width: min(1160px, 100% - 30px);
+        }
+
+        .hero-shell,
+        .cases-section,
+        .gpt-showcase,
+        .tg-showcase,
+        .web-showcase,
+        .app-showcase,
+        .finish-section {
+          width: 100%;
+        }
+
+        .page {
+          padding-top: 12px;
+        }
+
+        .header-inner {
+          padding: 10px 0 9px;
+        }
+
+        .hero {
+          grid-template-columns: 1fr;
+          gap: 24px;
+          padding: 26px;
+          align-items: center;
+          flex: initial;
+        }
+
+        .hero-shell {
+          min-height: initial;
+        }
+
+        .task-picker-section,
+        .cases-section,
+        .gpt-showcase,
+        .tg-showcase,
+        .web-showcase,
+        .app-showcase,
+        .finish-section {
+          min-height: initial;
+        }
+
+        .hero-content {
+          max-width: 100%;
+        }
+
+        .hero-image-wrap {
+          width: min(388px, 100%);
+          transform: none;
+        }
+
+        .hero-ambient {
+          left: 42%;
+          top: -2%;
+        }
+
+        .hero-content {
+          transform: none;
+        }
+      }
+
+      @media (max-width: 640px) {
+        .top-controls {
+          flex-wrap: wrap;
+          justify-content: flex-end;
+        }
+
+        .brand-subtitle {
+          display: none;
+        }
+
+        .hero-title {
+          font-size: clamp(29px, 10vw, 40px);
+        }
+
+        .hero-subtitle {
+          font-size: 16px;
+        }
+
+        .cta-row {
+          flex-direction: column;
+          align-items: stretch;
+        }
+
+        .cta {
+          text-align: center;
+        }
+
+        .micro-proof {
+          text-align: center;
+        }
+
+        .micro-proof::before {
+          left: 50%;
+          transform: translateX(-50%);
+        }
+
+        .hero-content::after,
+        .hero-image-wrap .photo-orbit {
+          opacity: 0.16;
+        }
+
+        .task-picker-grid {
+          grid-template-columns: 1fr;
+        }
+        .finish-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="site-header" id="siteHeader">
+      <div class="header-inner">
+        <a class="brand" href="#" aria-label="Portfolio home">
+          <span class="brand-mark" aria-hidden="true">
+            <img class="brand-mark-img" src="./Logo.png" alt="" />
+          </span>
+          <span class="brand-text">
+            <span class="brand-title">Portfolio</span>
+            <span class="brand-subtitle">Product Systems</span>
+          </span>
+        </a>
+        <div class="top-controls" aria-label="Language and theme controls">
+          <div class="control-group" aria-label="Language switch">
+            <button class="control-btn lang-btn active" data-lang="ru" type="button">RUS</button>
+            <button class="control-btn lang-btn" data-lang="en" type="button">ENG</button>
+            <button class="control-btn lang-btn" data-lang="es" type="button">ESP</button>
+          </div>
+          <div class="control-group" aria-label="Theme switch">
+            <button class="control-btn theme-btn active" data-theme-option="light" type="button" aria-label="Light theme">
+              <svg class="theme-icon" viewBox="0 0 24 24" aria-hidden="true">
+                <circle cx="12" cy="12" r="4.2"></circle>
+                <line x1="12" y1="2.5" x2="12" y2="5.1"></line>
+                <line x1="12" y1="18.9" x2="12" y2="21.5"></line>
+                <line x1="2.5" y1="12" x2="5.1" y2="12"></line>
+                <line x1="18.9" y1="12" x2="21.5" y2="12"></line>
+                <line x1="5.2" y1="5.2" x2="7.1" y2="7.1"></line>
+                <line x1="16.9" y1="16.9" x2="18.8" y2="18.8"></line>
+                <line x1="5.2" y1="18.8" x2="7.1" y2="16.9"></line>
+                <line x1="16.9" y1="7.1" x2="18.8" y2="5.2"></line>
+              </svg>
+            </button>
+            <button class="control-btn theme-btn" data-theme-option="dark" type="button" aria-label="Dark theme">
+              <svg class="theme-icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M15.7 3.5c-3.9.6-6.9 4-6.9 8.1 0 4.5 3.7 8.2 8.2 8.2 2.2 0 4.2-.9 5.7-2.3-1 .2-2 .3-3.1.1-4.3-.6-7.2-4.7-6.5-9 .3-1.8 1.2-3.4 2.6-4.6z"></path>
+              </svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main class="page">
+      <div class="hero-shell lotos-bg" id="hero-start">
+        <section class="hero">
+        <div class="hero-content">
+          <h1 class="hero-title" data-i18n="headline">Собираю AI-продукты под задачи бизнеса</h1>
+          <p class="hero-subtitle" data-i18n="subheadline">
+            В этом портфолио собраны AI-продукты, которые я проектирую под реальные задачи бизнеса:
+            GPT-агенты, боты, сайты, приложения и автоматизация процессов.
+          </p>
+          <div class="cta-row">
+            <a class="cta cta-primary" data-i18n="ctaCases" href="#">Смотреть проекты</a>
+            <a class="cta cta-secondary" data-i18n="ctaDiscuss" href="https://t.me/neuro_for_me" target="_blank" rel="noopener noreferrer">Обсудить задачу</a>
+          </div>
+          <p class="micro-proof" data-i18n="microProof">
+            4 AI-формата • запуск от 3-7 дней • в зависимости от задачи бизнеса
+          </p>
+        </div>
+        <div class="hero-image-wrap">
+          <div class="image-corner-mark lt" aria-hidden="true"></div>
+          <div class="image-corner-mark rb" aria-hidden="true"></div>
+          <div class="photo-glow" aria-hidden="true"></div>
+          <div class="photo-orbit" aria-hidden="true"></div>
+          <img
+            class="hero-image"
+            src="./Gemini_Generated_Image_cbzn99cbzn99cbzn.png"
+            alt="Портрет автора AI-продуктов"
+            loading="eager"
+          />
+        </div>
+        </section>
+        <a class="section-next-arrow" href="#projects" aria-label="Перейти к следующему блоку">↓</a>
+      </div>
+
+      <section class="cases-section lotos-bg" id="projects">
+        <div class="cases-header">
+          <h2 class="cases-title">Что я собираю для бизнеса</h2>
+          <p class="cases-subtitle">
+            4 рабочих формата, которые автоматизируют процессы, экономят время и превращаются в
+            понятный инструмент для бизнеса.
+          </p>
+        </div>
+
+        <div class="cases-grid" role="navigation" aria-label="Форматы работы">
+          <a class="case-card" href="#gpt-agents" aria-label="Перейти к разделу GPT-агенты">
+            <span class="case-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24">
+                <circle cx="12" cy="12" r="2.5"></circle>
+                <path d="M12 3.5v3.2M12 17.3v3.2M3.5 12h3.2M17.3 12h3.2M5.9 5.9l2.3 2.3M15.8 15.8l2.3 2.3M5.9 18.1l2.3-2.3M15.8 8.2l2.3-2.3"></path>
+              </svg>
+            </span>
+            <h3 class="case-title">GPT-агенты</h3>
+            <p class="case-desc">Автоматизируют продажи, ответы, квалификацию и внутренние процессы</p>
+            <span class="case-meta">Automation</span>
+          </a>
+
+          <a class="case-card" href="#telegram-bots" aria-label="Перейти к разделу Telegram-боты">
+            <span class="case-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24">
+                <path d="M21 4.5L3.8 11.2c-.7.3-.7 1.2.1 1.4l4.4 1.4 1.7 5.2c.2.7 1.1.8 1.5.2l2.6-3.3 4.4 3.2c.6.4 1.5.1 1.7-.7l2.4-13.3c.1-.8-.6-1.5-1.4-1.2z"></path>
+              </svg>
+            </span>
+            <h3 class="case-title">Telegram-боты</h3>
+            <p class="case-desc">Берут на себя заявки, запись, сопровождение клиентов и продажи</p>
+            <span class="case-meta">Lead Flow</span>
+          </a>
+
+          <a class="case-card" href="#websites" aria-label="Перейти к разделу Сайты и лендинги">
+            <span class="case-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24">
+                <rect x="3.5" y="5" width="17" height="14" rx="2.4"></rect>
+                <path d="M3.5 9.2h17M8.2 3.8v2.4M15.8 3.8v2.4"></path>
+              </svg>
+            </span>
+            <h3 class="case-title">Сайты и лендинги</h3>
+            <p class="case-desc">Упаковывают продукт, усиливают доверие и конвертируют в заявки</p>
+            <span class="case-meta">Conversion</span>
+          </a>
+
+          <a class="case-card" href="#business-apps" aria-label="Перейти к разделу Приложения">
+            <span class="case-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24">
+                <rect x="5.2" y="3.8" width="13.6" height="16.4" rx="2.6"></rect>
+                <circle cx="12" cy="16.9" r="1"></circle>
+              </svg>
+            </span>
+            <h3 class="case-title">Приложения</h3>
+            <p class="case-desc">Сервисы и интерфейсы под задачи бизнеса, клиентов и команд</p>
+            <span class="case-meta">Product</span>
+          </a>
+        </div>
+
+        <div class="cases-footer">
+          <p class="cases-note">Каждый формат собирается под задачу, а не по шаблону.</p>
+          <p class="cases-trust">Production-ready архитектура • AI-интеграция • фокус на бизнес-результат</p>
+          <a class="cases-btn" href="#">Посмотреть кейсы</a>
+        </div>
+        <a class="section-next-arrow" href="#gpt-agents" aria-label="Перейти к следующему блоку">↓</a>
+      </section>
+
+      <section class="gpt-showcase" id="gpt-agents">
+        <div class="gpt-header">
+          <h2 class="gpt-title">GPT-агенты под рабочие задачи</h2>
+          <p class="gpt-subtitle">
+            Готовые AI-специалисты внутри ChatGPT, которые берут на себя конкретную рабочую функцию на месяц: тексты, документы, анализ, структура, контент и рутинные задачи.
+          </p>
+        </div>
+
+        <div class="gpt-layout">
+          <div class="gpt-left">
+            <p class="gpt-lead">
+              Это не внедрение и не интеграция. Вы получаете доступ к готовому GPT-специалисту внутри ChatGPT под конкретную задачу на 30 дней.
+            </p>
+            <ul class="gpt-benefits">
+              <li class="gpt-benefit"><p class="gpt-benefit-title">Готов к работе сразу</p><p class="gpt-benefit-desc">Не нужно собирать с нуля, агент уже настроен под задачу</p></li>
+              <li class="gpt-benefit"><p class="gpt-benefit-title">Закрывает конкретную функцию</p><p class="gpt-benefit-desc">Копирайтер, аналитик, юрист, договорный специалист и другие роли</p></li>
+              <li class="gpt-benefit"><p class="gpt-benefit-title">Работает внутри ChatGPT</p><p class="gpt-benefit-desc">Открывается по ссылке и сразу включается в работу</p></li>
+              <li class="gpt-benefit"><p class="gpt-benefit-title">Доступ на месяц</p><p class="gpt-benefit-desc">Пользователь получает готовый AI-инструмент на 30 дней работы</p></li>
+            </ul>
+            <a class="gpt-cta" href="https://t.me/neuro_for_me" target="_blank" rel="noopener noreferrer">Обсудить агента</a>
+          </div>
+
+          <div class="gpt-panel">
+            <div class="panel-top"><span class="panel-status">GPT-пространство / Готовый специалист</span><span class="panel-badge">Активен</span></div>
+            <div class="gpt-profile">
+              <div class="gpt-profile-top"><span class="gpt-avatar">GPT</span><div><span class="gpt-name">AI-копирайтер</span><span class="gpt-role">Контент-специалист</span></div></div>
+              <div class="gpt-task-chips"><span class="gpt-chip">контент-план</span><span class="gpt-chip">прогрев</span><span class="gpt-chip">упаковка оффера</span></div>
+            </div>
+            <div class="panel-thread"><div class="msg client">Запрос: Собери контент-план на 14 дней под запуск продукта.</div><div class="msg agent">Результат: Готовы рубрики, структура постов, прогрев и шаблоны публикаций.</div></div>
+            <div class="panel-grid">
+              <div class="panel-cell"><span class="panel-label">Что решает</span><span class="panel-value">Тексты и упаковка</span></div>
+              <div class="panel-cell"><span class="panel-label">Быстрые задачи</span><span class="panel-value">Посты, оффер, FAQ</span></div>
+              <div class="panel-cell"><span class="panel-label">Примеры агентов</span><span class="panel-value">AI-юрист • AI-аналитик</span></div>
+              <div class="panel-cell"><span class="panel-label">Превью результата</span><span class="panel-value">Структура + готовый черновик</span></div>
+            </div>
+          </div>
+        </div>
+
+        <p class="gpt-trust">Это не просто чат. Это готовый AI-специалист под конкретную рабочую задачу.</p>
+        <a class="section-next-arrow" href="#telegram-bots" aria-label="Перейти к следующему блоку">↓</a>
+      </section>
+
+      <section class="tg-showcase" id="telegram-bots">
+        <div class="tg-header">
+          <h2 class="tg-title">Telegram-боты для бизнеса</h2>
+          <p class="tg-subtitle">Собираю Telegram-ботов, которые берут на себя заявки, запись, ответы, сопровождение клиентов и повторяющиеся касания в продаже.</p>
+        </div>
+        <div class="tg-layout">
+          <div class="tg-left">
+            <p class="tg-lead">Telegram-бот - это не просто автоответчик. Это рабочий сценарий, который ведёт клиента: принимает заявку, отвечает, квалифицирует, записывает и доводит до действия.</p>
+            <ul class="tg-benefits">
+              <li class="tg-benefit"><p class="tg-benefit-title">Принимает заявки</p><p class="tg-benefit-desc">Фиксирует обращения и не теряет входящий поток</p></li>
+              <li class="tg-benefit"><p class="tg-benefit-title">Отвечает сразу</p><p class="tg-benefit-desc">Даёт быстрый ответ без ожидания менеджера</p></li>
+              <li class="tg-benefit"><p class="tg-benefit-title">Ведёт клиента</p><p class="tg-benefit-desc">Прогревает, фильтрует и сопровождает до действия</p></li>
+              <li class="tg-benefit"><p class="tg-benefit-title">Автоматизирует касания</p><p class="tg-benefit-desc">Закрывает повторяющиеся сценарии без ручного участия</p></li>
+            </ul>
+            <a class="tg-cta" href="https://t.me/neuro_for_me" target="_blank" rel="noopener noreferrer">Обсудить бота</a>
+          </div>
+
+          <div class="tg-panel">
+            <div class="tg-top"><span class="tg-title-mini">Telegram Flow / Lead Automation</span><span class="tg-live-pill">Flow</span></div>
+            <div class="tg-tags"><span class="tg-tag tg-tag-accent">Новый лид</span><span class="tg-tag">SLA &lt; 1 мин</span><span class="tg-tag">Запись</span></div>
+            <div class="tg-steps" aria-hidden="true"><div class="tg-step tg-step-done"><span class="tg-step-dot"></span><span>Заявка</span></div><span class="tg-step-arrow">→</span><div class="tg-step tg-step-done"><span class="tg-step-dot"></span><span>Ответ</span></div><span class="tg-step-arrow">→</span><div class="tg-step tg-step-active"><span class="tg-step-dot"></span><span>Запись</span></div></div>
+            <div class="tg-chat"><div class="tg-msg-row"><div class="tg-msg-head"><span class="tg-msg-badge">Автоответ</span></div><div class="tg-msg bot">Здравствуйте! Подскажу формат и помогу записаться без ожидания ответа менеджера.</div></div><div class="tg-msg user">Нужна консультация на этой неделе, лучше вечером.</div><div class="tg-msg bot">Принято. Доступны слоты: Ср 18:00 и Чт 19:30. Какой удобнее?</div><div class="tg-msg bot">Слот забронирован. Отправил подтверждение и напоминание в календарь.</div></div>
+            <p class="tg-auto-strip">Автоответ + квалификация по сценарию • тег статуса: «В работе»</p>
+            <div class="tg-actions"><span class="tg-action">Записаться</span><span class="tg-action">Выбрать время</span><span class="tg-action">Оставить заявку</span></div>
+            <div class="tg-flow-cta"><span class="tg-flow-cta-btn">Подтвердить запись →</span></div>
+          </div>
+        </div>
+
+        <p class="tg-trust">Telegram-бот не заменяет сервис. Он убирает потери, ускоряет касание и доводит клиента до действия.</p>
+        <a class="section-next-arrow" href="#websites" aria-label="Перейти к следующему блоку">↓</a>
+      </section>
+
+      <section class="web-showcase" id="websites">
+        <div class="web-header">
+          <h2 class="web-title">Сайты и лендинги для бизнеса</h2>
+          <p class="web-subtitle">Собираю сайты, которые не просто красиво выглядят, а объясняют продукт, усиливают доверие и приводят клиента к заявке.</p>
+        </div>
+        <div class="web-layout">
+          <div class="web-left">
+            <p class="web-lead">Лендинг для бизнеса - это не страница в интернете. Это точка входа в продажу: первое впечатление, доверие, логика, аргументы и конверсия.</p>
+            <ul class="web-benefits">
+              <li class="web-benefit"><p class="web-benefit-title">Упаковывает продукт</p><p class="web-benefit-desc">Показывает ценность без перегруза</p></li>
+              <li class="web-benefit"><p class="web-benefit-title">Усиливает доверие</p><p class="web-benefit-desc">Структура, кейсы, аргументы, визуальный уровень</p></li>
+              <li class="web-benefit"><p class="web-benefit-title">Ведет к действию</p><p class="web-benefit-desc">Подводит клиента к заявке без давления</p></li>
+              <li class="web-benefit"><p class="web-benefit-title">Работает как воронка</p><p class="web-benefit-desc">Прогревает, фильтрует и конвертирует трафик</p></li>
+            </ul>
+            <a class="web-cta" href="https://t.me/neuro_for_me" target="_blank" rel="noopener noreferrer">Обсудить сайт</a>
+          </div>
+          <div class="web-panel">
+            <div class="web-screen">
+              <div class="web-hero-mini"><span class="web-pill">AI Landing</span><p class="web-h1">Четкое позиционирование + сильный оффер + путь к заявке</p></div>
+              <div class="web-row"><div class="web-card-mini">Кейсы и доверие</div><div class="web-card-mini">CTA и конверсия</div><div class="web-card-mini">Структура экранов</div><div class="web-card-mini">Аргументы продукта</div></div>
+              <div class="web-metrics"><span class="web-tag">CTA Ready</span><span class="web-tag">Conversion Flow</span><span class="web-tag">Trust Layer</span></div>
+            </div>
+          </div>
+        </div>
+        <p class="web-trust">Сайт не должен просто нравиться. Он должен объяснять, продавать и приводить заявку.</p>
+        <a class="section-next-arrow" href="#business-apps" aria-label="Перейти к следующему блоку">↓</a>
+      </section>
+
+      <section class="app-showcase" id="business-apps">
+        <div class="app-header">
+          <h2 class="app-title">Приложения под задачи бизнеса</h2>
+          <p class="app-subtitle">Собираю прикладные AI-приложения под внутренние процессы, клиентский сервис, обучение, сопровождение и автоматизацию рабочих задач.</p>
+        </div>
+        <div class="app-layout">
+          <div class="app-left">
+            <p class="app-lead">Приложение для бизнеса - это не "ещё один интерфейс". Это рабочий инструмент, который упрощает действия, ускоряет процессы и собирается под конкретный сценарий использования.</p>
+            <ul class="app-benefits">
+              <li class="app-benefit"><p class="app-benefit-title">Под внутренние задачи</p><p class="app-benefit-desc">Кабинеты, панели, сервисы для команды и процессов</p></li>
+              <li class="app-benefit"><p class="app-benefit-title">Под клиентов</p><p class="app-benefit-desc">Личные кабинеты, сервисы, обучение, сопровождение</p></li>
+              <li class="app-benefit"><p class="app-benefit-title">Под обучение</p><p class="app-benefit-desc">Тренажёры, обучающие системы, AI-помощники</p></li>
+              <li class="app-benefit"><p class="app-benefit-title">Под сервис</p><p class="app-benefit-desc">Удобный интерфейс под повторяющиеся действия и сценарии</p></li>
+            </ul>
+            <a class="app-cta" href="https://t.me/neuro_for_me" target="_blank" rel="noopener noreferrer">Обсудить приложение</a>
+          </div>
+
+          <div class="app-panel">
+            <div class="app-screen">
+              <div class="app-topbar"><span class="app-title-mini">AI Workspace / Operations</span><span class="app-live">Live</span></div>
+              <div class="app-widgets">
+                <div class="app-widget"><p class="app-widget-label">Активные процессы</p><p class="app-widget-val">24</p></div>
+                <div class="app-widget"><p class="app-widget-label">SLA сегодня</p><p class="app-widget-val">98%</p></div>
+                <div class="app-widget"><p class="app-widget-label">Авто-действия</p><p class="app-widget-val">312</p></div>
+              </div>
+              <div class="app-progress-wrap"><div class="app-progress-head"><p class="app-progress-label">Прогресс недели</p><span class="app-progress-meta">72% целей</span></div><div class="app-progress-track"><div class="app-progress-fill"></div></div></div>
+              <div class="app-main-grid"><div class="app-mini-cards"><div class="app-mini-card">Внутренние задачи • очередь и статусы</div><div class="app-mini-card">Клиентский поток • сценарии и ответы</div></div><div class="app-activity"><p class="app-activity-title">Лента активности</p><div class="app-activity-item">Заявка переведена в статус «В работе»</div><div class="app-activity-item">AI-подсказка применена к шаблону ответа</div></div></div>
+              <div class="app-assistant"><div class="app-assistant-head"><span class="app-assistant-badge">AI</span><p class="app-assistant-title">AI-ассистент</p></div><p class="app-assistant-body">Предлагаю ускорить сценарий: добавить авто-тег и напоминание через 24 ч.</p><div class="app-ai-chips"><span class="app-ai-chip">Применить</span><span class="app-ai-chip">Отложить</span><span class="app-ai-chip">Уточнить</span></div></div>
+            </div>
+          </div>
+        </div>
+        <p class="app-trust">Приложение должно не просто работать. Оно должно упрощать путь, экономить время и быть удобным в реальной работе.</p>
+        <a class="section-next-arrow" href="#task-picker" aria-label="Перейти к следующему блоку">↓</a>
+      </section>
+
+      <section class="task-picker-section lotos-bg" id="task-picker">
+        <div class="task-picker-header">
+          <h2 class="task-picker-title" data-i18n="taskPickerTitle">Выберите задачу, которую нужно решить</h2>
+          <p class="task-picker-subtitle">
+            <span data-i18n="taskPickerSubtitle">
+            Не просто проекты. Готовые AI-решения под продажи, заявки, упаковку и клиентский сервис.
+            </span>
+          </p>
+        </div>
+
+        <div class="task-picker-grid" aria-label="Выбор AI-решения">
+          <article class="task-card" aria-label="AI-продажник">
+            <h3 class="task-card-title" data-i18n="taskCard1Title">AI-продажник</h3>
+            <p class="task-card-desc" data-i18n="taskCard1Desc">GPT-агент, который отвечает, квалифицирует и доводит клиента до заявки.</p>
+            <ul class="task-card-list">
+              <li data-i18n="taskCard1B1">отвечает за 2 секунды</li>
+              <li data-i18n="taskCard1B2">не теряет лиды</li>
+              <li data-i18n="taskCard1B3">квалифицирует до менеджера</li>
+              <li data-i18n="taskCard1B4">дожимает без участия команды</li>
+            </ul>
+            <a class="task-card-cta" data-i18n="taskCardCta" href="https://t.me/neuro_for_me" target="_blank" rel="noopener noreferrer">Заказать demo</a>
+          </article>
+
+          <article class="task-card" aria-label="Telegram-боты">
+            <h3 class="task-card-title" data-i18n="taskCard2Title">Telegram-боты</h3>
+            <p class="task-card-desc" data-i18n="taskCard2Desc">Автоматизируют заявки, запись, FAQ и сопровождение клиента.</p>
+            <ul class="task-card-list">
+              <li data-i18n="taskCard2B1">отвечает 24/7</li>
+              <li data-i18n="taskCard2B2">принимает заявки без потерь</li>
+              <li data-i18n="taskCard2B3">снимает рутину с команды</li>
+              <li data-i18n="taskCard2B4">ведет клиента по сценарию</li>
+            </ul>
+            <a class="task-card-cta" data-i18n="taskCardCta" href="https://t.me/neuro_for_me" target="_blank" rel="noopener noreferrer">Заказать demo</a>
+          </article>
+
+          <article class="task-card" aria-label="Сайты и лендинги">
+            <h3 class="task-card-title" data-i18n="taskCard3Title">Сайты и лендинги</h3>
+            <p class="task-card-desc" data-i18n="taskCard3Desc">Конверсионные страницы под оффер, заявку и продажу.</p>
+            <ul class="task-card-list">
+              <li data-i18n="taskCard3B1">упаковывают продукт</li>
+              <li data-i18n="taskCard3B2">прогревают до заявки</li>
+              <li data-i18n="taskCard3B3">усиливают доверие</li>
+              <li data-i18n="taskCard3B4">конвертируют трафик в лиды</li>
+            </ul>
+            <a class="task-card-cta" data-i18n="taskCardCta" href="https://t.me/neuro_for_me" target="_blank" rel="noopener noreferrer">Заказать demo</a>
+          </article>
+
+          <article class="task-card" aria-label="AI-приложения">
+            <h3 class="task-card-title" data-i18n="taskCard4Title">AI-приложения</h3>
+            <p class="task-card-desc" data-i18n="taskCard4Desc">Интерактивные сервисы и mobile-продукты под бизнес-задачи.</p>
+            <ul class="task-card-list">
+              <li data-i18n="taskCard4B1">отдельный продукт под задачу</li>
+              <li data-i18n="taskCard4B2">кастомная логика</li>
+              <li data-i18n="taskCard4B3">AI внутри интерфейса</li>
+              <li data-i18n="taskCard4B4">MVP под запуск и тест</li>
+            </ul>
+            <a class="task-card-cta" data-i18n="taskCardCta" href="https://t.me/neuro_for_me" target="_blank" rel="noopener noreferrer">Заказать demo</a>
+          </article>
+        </div>
+        <a class="section-next-arrow" href="#final-section" aria-label="Перейти к следующему блоку">↓</a>
+      </section>
+
+      <section class="finish-section lotos-bg" id="final-section">
+        <div class="finish-header">
+          <h2 class="finish-title" data-i18n="finishTitle">Почему со мной это работает быстрее</h2>
+          <p class="finish-subtitle" data-i18n="finishSubtitle">
+            Я собираю не шаблонные решения, а AI-системы под конкретную задачу бизнеса: под заявки, продажи, процессы и рост.
+          </p>
+        </div>
+
+        <div class="finish-grid">
+          <article class="finish-card">
+            <h3 class="finish-card-title" data-i18n="finishCard1Title">Быстрее запуск</h3>
+            <p class="finish-card-desc" data-i18n="finishCard1Desc">Нейросети сокращают путь от идеи до готового решения в разы — без долгих циклов и лишней бюрократии.</p>
+          </article>
+          <article class="finish-card">
+            <h3 class="finish-card-title" data-i18n="finishCard2Title">Точнее под задачу</h3>
+            <p class="finish-card-desc" data-i18n="finishCard2Desc">Каждое решение собирается под конкретную цель бизнеса, а не под универсальный шаблон.</p>
+          </article>
+          <article class="finish-card">
+            <h3 class="finish-card-title" data-i18n="finishCard3Title">Гибче в реализации</h3>
+            <p class="finish-card-desc" data-i18n="finishCard3Desc">AI позволяет проектировать нестандартные, точные и сильные решения без типовых ограничений.</p>
+          </article>
+          <article class="finish-card">
+            <h3 class="finish-card-title" data-i18n="finishCard4Title">Сильнее результат</h3>
+            <p class="finish-card-desc" data-i18n="finishCard4Desc">На выходе не просто интерфейс, а рабочий инструмент, который экономит время и усиливает бизнес.</p>
+          </article>
+        </div>
+
+        <div class="finish-actions">
+          <a class="finish-cta" data-i18n="finishCta" href="https://t.me/neuro_for_me" target="_blank" rel="noopener noreferrer">Связаться со мной</a>
+        </div>
+
+        <p class="finish-note" data-i18n="finishNote">Не «ещё один проект», а система, которая действительно работает на результат.</p>
+        <a class="section-next-arrow" href="#hero-start" aria-label="Вернуться к началу">↓</a>
+      </section>
+    </main>
+
+    <div class="demo-modal" id="demoModal" aria-hidden="true">
+      <div class="demo-modal-backdrop" data-close-modal="true"></div>
+      <div class="demo-modal-card" role="dialog" aria-modal="true" aria-labelledby="demoModalTitle">
+        <button class="demo-close" type="button" data-close-modal="true" aria-label="Закрыть">×</button>
+        <h3 class="demo-title" id="demoModalTitle">Запрос demo</h3>
+        <p class="demo-subtitle" id="demoModalSubtitle">Пожалуйста, подтвердите согласие перед отправкой заявки.</p>
+
+        <div class="demo-step" id="demoStep1">
+          <ul class="legal-list">
+            <li>Даю согласие на обработку персональных данных для обратной связи по заявке demo.</li>
+          </ul>
+          <div class="legal-links">
+            <a class="legal-link-btn" href="./offer.html" target="_blank" rel="noopener noreferrer">Оферта</a>
+            <a class="legal-link-btn" href="./privacy.html" target="_blank" rel="noopener noreferrer">Политика конфиденциальности</a>
+          </div>
+          <label class="demo-consent">
+            <input type="checkbox" id="demoConsentCheckbox" />
+            <span>Я прочитал(а) и согласен(а)</span>
+          </label>
+          <p class="demo-consent-footer">Оставляя заявку, вы подтверждаете согласие с условиями оферты и обработкой персональных данных.</p>
+          <button class="demo-next" id="demoContinueBtn" type="button" disabled>Продолжить</button>
+        </div>
+
+        <div class="demo-step" id="demoStep2" hidden>
+          <form class="demo-form">
+            <input class="demo-input" type="text" placeholder="Имя" required />
+            <input class="demo-input" type="text" placeholder="Контакт (telegram / телефон / email)" required />
+            <textarea class="demo-textarea" placeholder="Короткий комментарий"></textarea>
+            <p class="demo-legal-note">Контакт используется только для связи по вашей заявке и не передаётся третьим лицам.</p>
+            <button class="demo-submit" type="submit">Отправить</button>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      const i18n = {
+        ru: {
+          headline: "Собираю AI-продукты под задачи бизнеса",
+          subheadline:
+            "В этом портфолио собраны AI-продукты, которые я проектирую под реальные задачи бизнеса: GPT-агенты, боты, сайты, приложения и автоматизация процессов.",
+          ctaCases: "Смотреть проекты",
+          ctaDiscuss: "Обсудить задачу",
+          microProof: "4 AI-формата • запуск от 3-7 дней • в зависимости от задачи бизнеса",
+          taskPickerTitle: "Выберите задачу, которую нужно решить",
+          taskPickerSubtitle: "Не просто проекты. Готовые AI-решения под продажи, заявки, упаковку и клиентский сервис.",
+          taskCardCta: "Заказать demo",
+          taskCard1Title: "AI-продажник",
+          taskCard1Desc: "GPT-агент, который отвечает, квалифицирует и доводит клиента до заявки.",
+          taskCard1B1: "отвечает за 2 секунды",
+          taskCard1B2: "не теряет лиды",
+          taskCard1B3: "квалифицирует до менеджера",
+          taskCard1B4: "дожимает без участия команды",
+          taskCard2Title: "Telegram-боты",
+          taskCard2Desc: "Автоматизируют заявки, запись, FAQ и сопровождение клиента.",
+          taskCard2B1: "отвечает 24/7",
+          taskCard2B2: "принимает заявки без потерь",
+          taskCard2B3: "снимает рутину с команды",
+          taskCard2B4: "ведет клиента по сценарию",
+          taskCard3Title: "Сайты и лендинги",
+          taskCard3Desc: "Конверсионные страницы под оффер, заявку и продажу.",
+          taskCard3B1: "упаковывают продукт",
+          taskCard3B2: "прогревают до заявки",
+          taskCard3B3: "усиливают доверие",
+          taskCard3B4: "конвертируют трафик в лиды",
+          taskCard4Title: "AI-приложения",
+          taskCard4Desc: "Интерактивные сервисы и mobile-продукты под бизнес-задачи.",
+          taskCard4B1: "отдельный продукт под задачу",
+          taskCard4B2: "кастомная логика",
+          taskCard4B3: "AI внутри интерфейса",
+          taskCard4B4: "MVP под запуск и тест",
+          finishTitle: "Почему со мной это работает быстрее",
+          finishSubtitle: "Я собираю не шаблонные решения, а AI-системы под конкретную задачу бизнеса: под заявки, продажи, процессы и рост.",
+          finishCard1Title: "Быстрее запуск",
+          finishCard1Desc: "Нейросети сокращают путь от идеи до готового решения в разы — без долгих циклов и лишней бюрократии.",
+          finishCard2Title: "Точнее под задачу",
+          finishCard2Desc: "Каждое решение собирается под конкретную цель бизнеса, а не под универсальный шаблон.",
+          finishCard3Title: "Гибче в реализации",
+          finishCard3Desc: "AI позволяет проектировать нестандартные, точные и сильные решения без типовых ограничений.",
+          finishCard4Title: "Сильнее результат",
+          finishCard4Desc: "На выходе не просто интерфейс, а рабочий инструмент, который экономит время и усиливает бизнес.",
+          finishCta: "Связаться со мной",
+          finishNote: "Не «ещё один проект», а система, которая действительно работает на результат.",
+          photoAlt: "Портрет автора AI-продуктов"
+        },
+        en: {
+          headline: "I build AI products for business needs",
+          subheadline:
+            "This portfolio features AI products I design for real business tasks: GPT agents, bots, websites, apps, and process automation.",
+          ctaCases: "View projects",
+          ctaDiscuss: "Discuss your task",
+          microProof: "4 AI formats • launch in 3-7 days • business-focused",
+          taskPickerTitle: "Choose the task you need to solve",
+          taskPickerSubtitle: "Not just projects. Ready AI solutions for sales, leads, packaging, and client service.",
+          taskCardCta: "Request demo",
+          taskCard1Title: "AI Sales Agent",
+          taskCard1Desc: "A GPT agent that replies, qualifies, and moves a client to a lead.",
+          taskCard1B1: "responds in 2 seconds",
+          taskCard1B2: "does not lose leads",
+          taskCard1B3: "qualifies before manager handoff",
+          taskCard1B4: "nurtures without team involvement",
+          taskCard2Title: "Telegram Bots",
+          taskCard2Desc: "Automate leads, booking, FAQ, and client support.",
+          taskCard2B1: "responds 24/7",
+          taskCard2B2: "accepts leads without losses",
+          taskCard2B3: "removes routine from the team",
+          taskCard2B4: "guides clients by scenario",
+          taskCard3Title: "Websites and Landing Pages",
+          taskCard3Desc: "Conversion pages built for offer clarity, lead capture, and sales.",
+          taskCard3B1: "package the product clearly",
+          taskCard3B2: "warm up visitors to convert",
+          taskCard3B3: "increase trust",
+          taskCard3B4: "turn traffic into leads",
+          taskCard4Title: "AI Applications",
+          taskCard4Desc: "Interactive services and mobile products for business tasks.",
+          taskCard4B1: "a separate product for each task",
+          taskCard4B2: "custom logic",
+          taskCard4B3: "AI inside the interface",
+          taskCard4B4: "MVP for launch and testing",
+          finishTitle: "Why projects launch faster with me",
+          finishSubtitle: "I build not template solutions, but AI systems tailored to a specific business task: leads, sales, processes, and growth.",
+          finishCard1Title: "Faster launch",
+          finishCard1Desc: "AI shortens the path from idea to working solution many times over, without long cycles and extra bureaucracy.",
+          finishCard2Title: "More precise fit",
+          finishCard2Desc: "Each solution is built for a concrete business goal, not for a universal template.",
+          finishCard3Title: "More flexible execution",
+          finishCard3Desc: "AI allows designing non-standard, precise, and strong solutions without typical limitations.",
+          finishCard4Title: "Stronger result",
+          finishCard4Desc: "The outcome is not just an interface, but a working tool that saves time and strengthens the business.",
+          finishCta: "Contact me",
+          finishNote: "Not just another project, but a system that actually delivers results.",
+          photoAlt: "Portrait of an AI product creator"
+        },
+        es: {
+          headline: "Construyo productos de IA para necesidades del negocio",
+          subheadline:
+            "Este portafolio muestra productos de IA que diseno para tareas reales del negocio: agentes GPT, bots, sitios web, aplicaciones y automatizacion de procesos.",
+          ctaCases: "Ver proyectos",
+          ctaDiscuss: "Hablar de tu tarea",
+          microProof: "4 formatos de IA • lanzamiento en 3-7 dias • enfocado al negocio",
+          taskPickerTitle: "Elige la tarea que necesitas resolver",
+          taskPickerSubtitle: "No son solo proyectos. Soluciones de IA listas para ventas, leads, empaque y servicio al cliente.",
+          taskCardCta: "Solicitar demo",
+          taskCard1Title: "Vendedor de IA",
+          taskCard1Desc: "Un agente GPT que responde, califica y lleva al cliente hasta la solicitud.",
+          taskCard1B1: "responde en 2 segundos",
+          taskCard1B2: "no pierde leads",
+          taskCard1B3: "califica antes del manager",
+          taskCard1B4: "cierra sin participacion del equipo",
+          taskCard2Title: "Bots de Telegram",
+          taskCard2Desc: "Automatizan leads, reservas, FAQ y acompanamiento del cliente.",
+          taskCard2B1: "responde 24/7",
+          taskCard2B2: "recibe solicitudes sin perdidas",
+          taskCard2B3: "quita rutina del equipo",
+          taskCard2B4: "guia al cliente por escenario",
+          taskCard3Title: "Sitios y Landings",
+          taskCard3Desc: "Paginas de conversion para oferta, solicitud y venta.",
+          taskCard3B1: "empaquetan el producto",
+          taskCard3B2: "calientan hasta la solicitud",
+          taskCard3B3: "refuerzan la confianza",
+          taskCard3B4: "convierten trafico en leads",
+          taskCard4Title: "Aplicaciones de IA",
+          taskCard4Desc: "Servicios interactivos y productos moviles para tareas de negocio.",
+          taskCard4B1: "producto separado para cada tarea",
+          taskCard4B2: "logica personalizada",
+          taskCard4B3: "IA dentro de la interfaz",
+          taskCard4B4: "MVP para lanzamiento y prueba",
+          finishTitle: "Por que conmigo funciona mas rapido",
+          finishSubtitle: "No construyo soluciones de plantilla, sino sistemas de IA para una tarea especifica del negocio: leads, ventas, procesos y crecimiento.",
+          finishCard1Title: "Lanzamiento mas rapido",
+          finishCard1Desc: "La IA acorta muchas veces el camino de la idea a una solucion lista, sin ciclos largos ni burocracia extra.",
+          finishCard2Title: "Mas preciso para la tarea",
+          finishCard2Desc: "Cada solucion se construye para un objetivo concreto del negocio, no para una plantilla universal.",
+          finishCard3Title: "Mas flexible en la ejecucion",
+          finishCard3Desc: "La IA permite disenar soluciones no estandar, precisas y fuertes sin limitaciones tipicas.",
+          finishCard4Title: "Resultado mas fuerte",
+          finishCard4Desc: "El resultado no es solo una interfaz, sino una herramienta real que ahorra tiempo y fortalece el negocio.",
+          finishCta: "Contactarme",
+          finishNote: "No es otro proyecto mas, sino un sistema que realmente funciona para el resultado.",
+          photoAlt: "Retrato de la autora de productos de IA"
+        }
+      };
+
+      const langButtons = document.querySelectorAll(".lang-btn");
+      const themeButtons = document.querySelectorAll(".theme-btn");
+      const translatable = document.querySelectorAll("[data-i18n]");
+      const heroImage = document.querySelector(".hero-image");
+      const siteHeader = document.getElementById("siteHeader");
+      const hero = document.querySelector(".hero");
+      const neuralLayers = document.querySelectorAll(".hero-bg > div");
+      const photoOrbit = document.querySelector(".photo-orbit");
+      const demoModal = document.getElementById("demoModal");
+      const demoModalTitle = document.getElementById("demoModalTitle");
+      const demoModalSubtitle = document.getElementById("demoModalSubtitle");
+      const demoTriggers = document.querySelectorAll(".demo-trigger");
+      const closeModalEls = document.querySelectorAll("[data-close-modal]");
+      const demoStep1 = document.getElementById("demoStep1");
+      const demoStep2 = document.getElementById("demoStep2");
+      const demoConsentCheckbox = document.getElementById("demoConsentCheckbox");
+      const demoContinueBtn = document.getElementById("demoContinueBtn");
+
+      const setLanguage = (lang) => {
+        const dict = i18n[lang];
+        if (!dict) return;
+
+        translatable.forEach((node) => {
+          const key = node.dataset.i18n;
+          node.textContent = dict[key];
+        });
+
+        if (heroImage) heroImage.alt = dict.photoAlt;
+        document.documentElement.lang = lang;
+        langButtons.forEach((btn) => btn.classList.toggle("active", btn.dataset.lang === lang));
+      };
+
+      const setTheme = (theme) => {
+        document.documentElement.dataset.theme = theme;
+        themeButtons.forEach((btn) =>
+          btn.classList.toggle("active", btn.dataset.themeOption === theme)
+        );
+      };
+
+      langButtons.forEach((btn) => {
+        btn.addEventListener("click", () => setLanguage(btn.dataset.lang));
+      });
+
+      themeButtons.forEach((btn) => {
+        btn.addEventListener("click", () => setTheme(btn.dataset.themeOption));
+      });
+
+      const updateHeaderState = () => {
+        const threshold = 24;
+        siteHeader?.classList.toggle("scrolled", window.scrollY > threshold);
+      };
+
+      window.addEventListener("scroll", updateHeaderState, { passive: true });
+      updateHeaderState();
+
+      let rafId;
+      const applyParallax = (event) => {
+        if (!hero) return;
+        const rect = hero.getBoundingClientRect();
+        const x = (event.clientX - rect.left) / rect.width - 0.5;
+        const y = (event.clientY - rect.top) / rect.height - 0.5;
+        neuralLayers.forEach((layer, index) => {
+          const factor = (index + 1) * 1.8;
+          layer.style.transform = `translate3d(${x * factor}px, ${y * factor}px, 0)`;
+        });
+        if (photoOrbit) {
+          photoOrbit.style.transform = `translate3d(${x * -2}px, ${y * -2}px, 0)`;
+        }
+      };
+
+      hero?.addEventListener("pointermove", (event) => {
+        cancelAnimationFrame(rafId);
+        rafId = requestAnimationFrame(() => applyParallax(event));
+      });
+
+      hero?.addEventListener("pointerleave", () => {
+        neuralLayers.forEach((layer) => {
+          layer.style.transform = "translate3d(0, 0, 0)";
+        });
+        if (photoOrbit) {
+          photoOrbit.style.transform = "translate3d(0, 0, 0)";
+        }
+      });
+
+      const openDemoModal = (productName) => {
+        if (!demoModal || !demoModalTitle || !demoStep1 || !demoStep2 || !demoConsentCheckbox || !demoContinueBtn) return;
+        demoModal.dataset.product = productName;
+        demoModalTitle.textContent = "Перед запросом demo";
+        if (demoModalSubtitle) {
+          demoModalSubtitle.textContent = "Пожалуйста, подтвердите согласие перед отправкой заявки.";
+        }
+        demoStep1.hidden = false;
+        demoStep2.hidden = true;
+        demoConsentCheckbox.checked = false;
+        demoContinueBtn.disabled = true;
+        demoModal.classList.add("open");
+        demoModal.setAttribute("aria-hidden", "false");
+      };
+      const closeDemoModal = () => {
+        if (!demoModal) return;
+        demoModal.classList.remove("open");
+        demoModal.setAttribute("aria-hidden", "true");
+      };
+      demoTriggers.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const card = btn.closest(".task-card");
+          const productName = card?.querySelector(".task-card-title")?.textContent?.trim() || "";
+          openDemoModal(productName);
+        });
+      });
+      closeModalEls.forEach((el) => el.addEventListener("click", closeDemoModal));
+      demoConsentCheckbox?.addEventListener("change", () => {
+        if (!demoContinueBtn) return;
+        demoContinueBtn.disabled = !demoConsentCheckbox.checked;
+      });
+      demoContinueBtn?.addEventListener("click", () => {
+        if (!demoModal || !demoStep1 || !demoStep2 || !demoModalTitle || !demoConsentCheckbox?.checked) return;
+        const product = demoModal.dataset.product || "";
+        demoStep1.hidden = true;
+        demoStep2.hidden = false;
+        demoModalTitle.textContent = `Запрос demo ${product}`;
+        if (demoModalSubtitle) {
+          demoModalSubtitle.textContent = "Оставьте контакты, и я свяжусь с вами.";
+        }
+      });
+      demoModal?.addEventListener("submit", (event) => {
+        event.preventDefault();
+        closeDemoModal();
+      });
+      document.addEventListener("keydown", (event) => {
+        if (event.key === "Escape") closeDemoModal();
+      });
+    </script>
+  </body>
+</html>
